@@ -569,7 +569,7 @@ public class FragmentMessages extends FragmentBase
         autoexpand = prefs.getBoolean("autoexpand", true);
         autoclose = prefs.getBoolean("autoclose", true);
         onclose = (autoclose ? null : prefs.getString("onclose", null));
-        quick_scroll = prefs.getBoolean("quick_scroll", true);
+        quick_scroll = prefs.getBoolean("quick_scroll", false);
         auto_hide_answer = prefs.getBoolean("auto_hide_answer", false);
         swipe_reply = prefs.getBoolean("swipe_reply", false);
         quick_actions = prefs.getBoolean("quick_actions", true);
@@ -3320,7 +3320,7 @@ public class FragmentMessages extends FragmentBase
                         (message.ui_snoozed == Long.MAX_VALUE
                          ? R.drawable.twotone_visibility_24 : R.drawable.twotone_timer_off_24));
             else if (EntityMessage.SWIPE_ACTION_MOVE.equals(action))
-                icon = R.drawable.twotone_folder_24;
+                icon = R.drawable.tide_folder;
             else if (EntityMessage.SWIPE_ACTION_TTS.equals(action))
                 icon = R.drawable.twotone_play_arrow_24;
             else if (EntityMessage.SWIPE_ACTION_SUMMARIZE.equals(action))
@@ -3334,7 +3334,7 @@ public class FragmentMessages extends FragmentBase
                         ? R.drawable.twotone_delete_24
                         : R.drawable.twotone_delete_forever_24);
             else if (EntityMessage.SWIPE_ACTION_REPLY.equals(action))
-                icon = R.drawable.twotone_reply_24;
+                icon = R.drawable.tide_reply;
             else
                 icon = EntityFolder.getIcon(dX > 0 ? swipes.right_type : swipes.left_type);
 
@@ -6644,7 +6644,7 @@ public class FragmentMessages extends FragmentBase
 
             ImageButton ib = (ImageButton) infl.inflate(R.layout.action_button, null);
             ib.setId(View.generateViewId());
-            ib.setImageResource(R.drawable.twotone_folder_24);
+            ib.setImageResource(R.drawable.tide_folder);
             ib.setContentDescription(getString(R.string.title_legend_section_folders));
             ib.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -6742,7 +6742,7 @@ public class FragmentMessages extends FragmentBase
                             type == null && primary >= 0);
             ImageButton ib = (ImageButton) menu.findItem(R.id.menu_folders).getActionView();
             ib.setImageResource(connected
-                    ? R.drawable.twotone_folder_special_24 : R.drawable.twotone_folder_24);
+                    ? R.drawable.tide_folder_special : R.drawable.tide_folder);
 
             menu.findItem(R.id.menu_sort_on).setVisible(viewType != AdapterMessage.ViewType.SEARCH);
 
@@ -8500,13 +8500,13 @@ public class FragmentMessages extends FragmentBase
                     bottom_navigation.setTag(data);
 
                     bottom_navigation.getMenu().findItem(actionbar_delete_id)
-                            .setIcon(data.forever ? R.drawable.twotone_delete_forever_24 : R.drawable.twotone_delete_24)
+                            .setIcon(data.forever ? R.drawable.tide_delete_forever : R.drawable.tide_delete)
                             .setTitle(data.forever ? R.string.title_delete_permanently : R.string.title_trash)
                             .setVisible(data.trashable);
                     bottom_navigation.getMenu().findItem(R.id.action_snooze)
                             .setVisible(data.snoozable);
                     bottom_navigation.getMenu().findItem(actionbar_archive_id)
-                            .setIcon(R.drawable.twotone_archive_24)
+                            .setIcon(R.drawable.tide_archive)
                             .setTitle(R.string.title_archive)
                             .setVisible(data.archivable);
                     bottom_navigation.setVisibility(View.VISIBLE);
@@ -8541,26 +8541,15 @@ public class FragmentMessages extends FragmentBase
     }
 
     private void updateNavPrevNext() {
-        MenuItem prev = bottom_navigation.getMenu().findItem(R.id.action_prev);
-        MenuItem next = bottom_navigation.getMenu().findItem(R.id.action_next);
-
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
-        if (prefs.getBoolean("updown", true)) {
-            boolean reversed = prefs.getBoolean("reversed", false);
-            prev.setIcon(prev.isEnabled()
-                    ? (reversed ? R.drawable.twotone_north_24 : R.drawable.twotone_south_24)
-                    : R.drawable.twotone_horizontal_rule_24);
-            next.setIcon(next.isEnabled()
-                    ? (reversed ? R.drawable.twotone_south_24 : R.drawable.twotone_north_24)
-                    : R.drawable.twotone_horizontal_rule_24);
-        } else {
-            prev.setIcon(prev.isEnabled()
-                    ? R.drawable.twotone_play_arrow_back_24
-                    : R.drawable.twotone_horizontal_rule_24);
-            next.setIcon(next.isEnabled()
-                    ? R.drawable.twotone_play_arrow_24
-                    : R.drawable.twotone_horizontal_rule_24);
-        }
+        boolean vertical = prefs.getBoolean("updown", true);
+        boolean reversed = prefs.getBoolean("reversed", false);
+        int prev = vertical ? (reversed ? R.drawable.tide_north : R.drawable.tide_south)
+                : R.drawable.tide_play_arrow_back;
+        int next = vertical ? (reversed ? R.drawable.tide_south : R.drawable.tide_north)
+                : R.drawable.tide_play_arrow;
+        bottom_navigation.getMenu().findItem(R.id.action_prev).setIcon(prev);
+        bottom_navigation.getMenu().findItem(R.id.action_next).setIcon(next);
     }
 
     private void updateCompose() {
@@ -8608,16 +8597,16 @@ public class FragmentMessages extends FragmentBase
         String action = prefs.getString("answer_single", "menu");
         switch (action) {
             case "reply":
-                fabReply.setImageResource(R.drawable.twotone_reply_24);
+                fabReply.setImageResource(R.drawable.tide_reply);
                 break;
             case "reply_all":
-                fabReply.setImageResource(R.drawable.twotone_reply_all_24);
+                fabReply.setImageResource(R.drawable.tide_reply_all);
                 break;
             case "list":
                 fabReply.setImageResource(R.drawable.twotone_reorder_24);
                 break;
             case "forward":
-                fabReply.setImageResource(R.drawable.twotone_forward_24);
+                fabReply.setImageResource(R.drawable.tide_forward);
                 break;
             case "resend":
                 fabReply.setImageResource(R.drawable.twotone_redo_24);
@@ -8629,7 +8618,7 @@ public class FragmentMessages extends FragmentBase
                 fabReply.setImageResource(R.drawable.twotone_drive_file_move_24);
                 break;
             default:
-                fabReply.setImageResource(R.drawable.twotone_reply_24_options);
+                fabReply.setImageResource(R.drawable.tide_reply);
         }
     }
 

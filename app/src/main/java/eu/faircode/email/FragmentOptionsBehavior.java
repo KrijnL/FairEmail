@@ -743,7 +743,7 @@ public class FragmentOptionsBehavior extends FragmentBase implements SharedPrefe
             swPullAll.setEnabled(swPull.isChecked());
             swAutoScroll.setChecked(prefs.getBoolean("autoscroll", false));
             swQuickFilter.setChecked(prefs.getBoolean("quick_filter", false));
-            swQuickScroll.setChecked(prefs.getBoolean("quick_scroll", true));
+            swQuickScroll.setChecked(prefs.getBoolean("quick_scroll", false));
             swQuickActions.setChecked(prefs.getBoolean("quick_actions", true));
 
             int swipe_sensitivity = prefs.getInt("swipe_sensitivity", DEFAULT_SWIPE_SENSITIVITY);

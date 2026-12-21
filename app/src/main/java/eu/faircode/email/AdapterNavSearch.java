@@ -86,7 +86,17 @@ public class AdapterNavSearch extends RecyclerView.Adapter<AdapterNavSearch.View
         }
 
         private void bindTo(EntitySearch search) {
-            ivItem.setImageResource(R.drawable.twotone_search_24);
+            int icon = R.drawable.tide_search;
+            try {
+                JSONObject options = new JSONObject(search.data == null ? "{}" : search.data);
+                boolean starred = options.optBoolean("with_flagged");
+                boolean unread = options.optBoolean("with_unseen");
+                if (starred != unread)
+                    icon = starred ? R.drawable.tide_star : R.drawable.tide_mail;
+            } catch (org.json.JSONException ex) {
+                Log.w(ex);
+            }
+            ivItem.setImageResource(icon);
             if (search.color == null)
                 ivItem.clearColorFilter();
             else

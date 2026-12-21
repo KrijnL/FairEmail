@@ -695,14 +695,14 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
         adapterNavMenu = new AdapterNavMenu(this, this);
         rvMenu.setAdapter(adapterNavMenu);
 
-        boolean nav_menu = prefs.getBoolean("nav_menu", true);
+        boolean nav_menu = prefs.getBoolean("nav_menu", false);
         ibExpanderMenu.setImageLevel(nav_menu ? 0 /* less */ : 1 /* more */);
         rvMenu.setVisibility(nav_menu ? View.VISIBLE : View.GONE);
 
         ibExpanderMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                boolean nav_menu = !prefs.getBoolean("nav_menu", true);
+                boolean nav_menu = !prefs.getBoolean("nav_menu", false);
                 prefs.edit().putBoolean("nav_menu", nav_menu).apply();
                 ibExpanderMenu.setImageLevel(nav_menu ? 0 /* less */ : 1 /* more */);
                 rvMenu.setVisibility(nav_menu ? View.VISIBLE : View.GONE);
@@ -727,14 +727,14 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
         itemDecorator.setDrawable(d);
         rvMenuExtra.addItemDecoration(itemDecorator);
 
-        boolean minimal = prefs.getBoolean("minimal", false);
+        boolean minimal = prefs.getBoolean("minimal", true);
         ibExpanderExtra.setImageLevel(minimal ? 1 /* more */ : 0 /* less */);
         rvMenuExtra.setVisibility(minimal ? View.GONE : View.VISIBLE);
 
         ibExpanderExtra.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                boolean minimal = !prefs.getBoolean("minimal", false);
+                boolean minimal = !prefs.getBoolean("minimal", true);
                 prefs.edit().putBoolean("minimal", minimal).apply();
                 ibExpanderExtra.setImageLevel(minimal ? 1 /* more */ : 0 /* less */);
                 rvMenuExtra.setVisibility(minimal ? View.GONE : View.VISIBLE);
@@ -910,7 +910,7 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
 
         final List<NavMenuItem> menus = new ArrayList<>();
 
-        final NavMenuItem navOperations = new NavMenuItem(R.drawable.twotone_dns_24, R.string.menu_operations, new RunnableEx("view:operations") {
+        final NavMenuItem navOperations = new NavMenuItem(R.drawable.tide_dns, R.string.menu_operations, new RunnableEx("view:operations") {
             @Override
             public void delegate() {
                 if (!drawerLayout.isLocked(drawerContainer))
@@ -921,7 +921,7 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
 
         menus.add(navOperations);
 
-        menus.add(new NavMenuItem(R.drawable.twotone_list_alt_24, R.string.title_log, new RunnableEx("view:log") {
+        menus.add(new NavMenuItem(R.drawable.tide_list_alt, R.string.title_log, new RunnableEx("view:log") {
             @Override
             public void delegate() {
                 if (!drawerLayout.isLocked(drawerContainer))
@@ -930,7 +930,7 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
             }
         }));
 
-        menus.add(new NavMenuItem(R.drawable.twotone_text_snippet_24, R.string.menu_answers, new RunnableEx("view:templates") {
+        menus.add(new NavMenuItem(R.drawable.tide_text_snippet, R.string.menu_answers, new RunnableEx("view:templates") {
             @Override
             public void delegate() {
                 if (!drawerLayout.isLocked(drawerContainer))
@@ -939,7 +939,7 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
             }
         }));
 
-        menus.add(new NavMenuItem(R.drawable.twotone_filter_alt_24, R.string.menu_rules, new RunnableEx("view:rules") {
+        menus.add(new NavMenuItem(R.drawable.tide_filter_alt, R.string.menu_rules, new RunnableEx("view:rules") {
             @Override
             public void delegate() {
                 if (!drawerLayout.isLocked(drawerContainer))
@@ -948,7 +948,7 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
             }
         }));
 
-        menus.add(new NavMenuItem(R.drawable.twotone_settings_24, R.string.menu_setup, new RunnableEx("view:settings") {
+        menus.add(new NavMenuItem(R.drawable.tide_settings, R.string.menu_setup, new RunnableEx("view:settings") {
             @Override
             public void delegate() {
                 if (!drawerLayout.isLocked(drawerContainer))
@@ -1908,7 +1908,7 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
                 PendingIntent piManage = PendingIntentCompat.getActivity(
                         ActivityView.this, ActivitySetup.PI_MISC, manage, PendingIntent.FLAG_UPDATE_CURRENT);
                 NotificationCompat.Action.Builder actionManage = new NotificationCompat.Action.Builder(
-                        R.drawable.twotone_settings_24,
+                        R.drawable.tide_settings,
                         getString(R.string.title_setup_manage),
                         piManage);
                 builder.addAction(actionManage.build());
@@ -2088,7 +2088,7 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
                         PendingIntent piManage = PendingIntentCompat.getActivity(
                                 ActivityView.this, ActivitySetup.PI_MISC, manage, PendingIntent.FLAG_UPDATE_CURRENT);
                         NotificationCompat.Action.Builder actionManage = new NotificationCompat.Action.Builder(
-                                R.drawable.twotone_settings_24,
+                                R.drawable.tide_settings,
                                 getString(R.string.title_setup_manage),
                                 piManage);
                         builder.addAction(actionManage.build());
@@ -2389,7 +2389,7 @@ public class ActivityView extends ActivityBilling implements FragmentManager.OnB
     }
 
     private void onMenuRulesFolder(Bundle args) {
-        args.putInt("icon", R.drawable.twotone_filter_alt_24);
+        args.putInt("icon", R.drawable.tide_filter_alt);
         args.putString("title", getString(R.string.title_select));
         args.putLongArray("disabled", new long[0]);
 

@@ -25,8 +25,8 @@
         <eu.faircode.email.ContentLoadingProgressBar
             android:id="@+id/pbBody"
             style="@style/Base.Widget.AppCompat.ProgressBar"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:indeterminate="true"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/vSeparator"
@@ -34,11 +34,11 @@
 
         <ImageButton
             android:id="@+id/ibTools"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_more"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_legend_expander"
             app:layout_constraintStart_toStartOf="parent"
@@ -52,7 +52,7 @@
             android:layout_marginEnd="3dp"
             app:constraint_referenced_ids="vwEmpty,ibMore,ibInbox,ibJunk,ibTrash,ibArchive,ibMove,ibCopy,ibKeywords,ibLabels,ibNotes,ibSeen,ibHide,ibImportance,ibTranslate,ibTts,ibSummarize,ibFullScreen,ibForceLight,ibSearch,ibSearchText,ibEvent,ibShare,ibPin,ibPrint,ibHeaders,ibHtml,ibRaw,ibUnsubscribe,ibRule,ibAnswer,ibUndo"
             app:flow_horizontalBias="0"
-            app:flow_horizontalGap="3dp"
+            app:flow_horizontalGap="0dp"
             app:flow_horizontalStyle="packed"
             app:flow_wrapMode="chain"
             app:layout_constraintEnd_toStartOf="@+id/ibImages"
@@ -61,89 +61,89 @@
 
         <View
             android:id="@+id/vwEmpty"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             tools:ignore="MissingConstraints" />
 
         <ImageButton
             android:id="@+id/ibMore"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_advanced_more"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_advanced_more"
-            app:srcCompat="@drawable/twotone_pending_24"
+            app:srcCompat="@drawable/tide_pending"
             tools:ignore="MissingConstraints" />
 
         <ImageButton
             android:id="@+id/ibInbox"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_folder_inbox"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_folder_inbox"
-            app:srcCompat="@drawable/twotone_move_to_inbox_24"
+            app:srcCompat="@drawable/tide_move_to_inbox"
             tools:ignore="MissingConstraints" />
 
         <ImageButton
             android:id="@+id/ibJunk"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_spam"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_spam"
-            app:srcCompat="@drawable/twotone_report_24"
+            app:srcCompat="@drawable/tide_report"
             tools:ignore="MissingConstraints" />
 
         <ImageButton
             android:id="@+id/ibTrash"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_delete"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_delete"
-            app:srcCompat="@drawable/twotone_delete_24"
+            app:srcCompat="@drawable/tide_delete"
             tools:ignore="MissingConstraints" />
 
         <ImageButton
             android:id="@+id/ibArchive"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_archive"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_archive"
-            app:srcCompat="@drawable/twotone_archive_24"
+            app:srcCompat="@drawable/tide_archive"
             tools:ignore="MissingConstraints" />
 
         <ImageButton
             android:id="@+id/ibMove"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_move"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_move"
-            app:srcCompat="@drawable/twotone_drive_file_move_24"
+            app:srcCompat="@drawable/tide_drive_file_move"
             tools:ignore="MissingConstraints" />
 
         <ImageButton
             android:id="@+id/ibCopy"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_copy"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_copy"
             app:srcCompat="@drawable/twotone_file_copy_24"
@@ -151,11 +151,11 @@
 
         <ImageButton
             android:id="@+id/ibNotes"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_rule_notes"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_rule_notes"
             app:srcCompat="@drawable/twotone_sticky_note_2_24"
@@ -163,23 +163,23 @@
 
         <ImageButton
             android:id="@+id/ibRule"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_legend_create_rule"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_legend_create_rule"
-            app:srcCompat="@drawable/twotone_filter_alt_24"
+            app:srcCompat="@drawable/tide_filter_alt"
             tools:ignore="MissingConstraints" />
 
         <ImageButton
             android:id="@+id/ibKeywords"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_manage_keywords"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_manage_keywords"
             app:srcCompat="@drawable/twotone_label_important_24"
@@ -187,11 +187,11 @@
 
         <ImageButton
             android:id="@+id/ibLabels"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_manage_labels"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_manage_labels"
             app:srcCompat="@drawable/twotone_label_24"
@@ -199,23 +199,23 @@
 
         <ImageButton
             android:id="@+id/ibSeen"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_toggle_seen"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_toggle_seen"
-            app:srcCompat="@drawable/twotone_mail_24"
+            app:srcCompat="@drawable/tide_mail"
             tools:ignore="MissingConstraints" />
 
         <ImageButton
             android:id="@+id/ibHide"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_toggle_hide"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_toggle_hide"
             app:srcCompat="@drawable/twotone_visibility_off_24"
@@ -223,11 +223,11 @@
 
         <ImageButton
             android:id="@+id/ibImportance"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_set_importance"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_set_importance"
             app:srcCompat="@drawable/importance"
@@ -235,11 +235,11 @@
 
         <ImageButton
             android:id="@+id/ibSearch"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_button_search_similar"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_button_search_similar"
             app:srcCompat="@drawable/twotone_person_search_24"
@@ -247,11 +247,11 @@
 
         <ImageButton
             android:id="@+id/ibSearchText"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_search_in_text"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_search_in_text"
             app:srcCompat="@drawable/twotone_manage_search_24"
@@ -259,11 +259,11 @@
 
         <ImageButton
             android:id="@+id/ibTranslate"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_translate"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_translate"
             app:srcCompat="@drawable/twotone_translate_24"
@@ -271,11 +271,11 @@
 
         <ImageButton
             android:id="@+id/ibTts"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_rule_tts"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_rule_tts"
             app:srcCompat="@drawable/twotone_play_arrow_24"
@@ -283,11 +283,11 @@
 
         <ImageButton
             android:id="@+id/ibSummarize"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_summarize"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_summarize"
             app:srcCompat="@drawable/twotone_smart_toy_24"
@@ -295,11 +295,11 @@
 
         <ImageButton
             android:id="@+id/ibFullScreen"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_full_screen"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_full_screen"
             app:srcCompat="@drawable/twotone_open_in_full_24"
@@ -307,11 +307,11 @@
 
         <ImageButton
             android:id="@+id/ibForceLight"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_force_light"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_force_light"
             app:srcCompat="@drawable/lightdark"
@@ -319,11 +319,11 @@
 
         <ImageButton
             android:id="@+id/ibEvent"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_event"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_event"
             app:srcCompat="@drawable/twotone_edit_calendar_24"
@@ -331,11 +331,11 @@
 
         <ImageButton
             android:id="@+id/ibShare"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_share"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_share"
             app:srcCompat="@drawable/twotone_share_24"
@@ -343,11 +343,11 @@
 
         <ImageButton
             android:id="@+id/ibPin"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_pin"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_pin"
             app:srcCompat="@drawable/twotone_push_pin_24"
@@ -355,11 +355,11 @@
 
         <ImageButton
             android:id="@+id/ibPrint"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_print"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_print"
             app:srcCompat="@drawable/twotone_print_24"
@@ -367,11 +367,11 @@
 
         <ImageButton
             android:id="@+id/ibHeaders"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_show_headers"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_show_headers"
             app:srcCompat="@drawable/twotone_code_24"
@@ -379,11 +379,11 @@
 
         <ImageButton
             android:id="@+id/ibHtml"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_show_html"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_show_html"
             app:srcCompat="@drawable/twotone_html_24"
@@ -391,23 +391,23 @@
 
         <ImageButton
             android:id="@+id/ibRaw"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_raw_save"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_raw_save"
-            app:srcCompat="@drawable/twotone_save_alt_24"
+            app:srcCompat="@drawable/tide_save_alt"
             tools:ignore="MissingConstraints" />
 
         <ImageButton
             android:id="@+id/ibUnsubscribe"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_legend_show_unsubscribe"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_legend_show_unsubscribe"
             app:srcCompat="@drawable/twotone_unsubscribe_24"
@@ -416,23 +416,23 @@
 
         <ImageButton
             android:id="@+id/ibAnswer"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_reply"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_reply"
-            app:srcCompat="@drawable/twotone_reply_24_options"
+            app:srcCompat="@drawable/tide_reply"
             tools:ignore="MissingConstraints" />
 
         <ImageButton
             android:id="@+id/ibUndo"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_undo"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_undo"
             app:srcCompat="@drawable/twotone_edit_24"
@@ -441,12 +441,12 @@
 
         <ImageButton
             android:id="@+id/ibVerify"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_marginEnd="3dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_verify"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_verify"
             app:layout_constraintEnd_toStartOf="@+id/ibDecrypt"
@@ -455,11 +455,11 @@
 
         <ImageButton
             android:id="@+id/ibDecrypt"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_decrypt"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_decrypt"
             app:layout_constraintEnd_toEndOf="parent"
@@ -468,11 +468,11 @@
 
         <ImageButton
             android:id="@+id/ibAmp"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_legend_show_amp"
-            android:padding="3dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_legend_show_amp"
             app:layout_constraintEnd_toEndOf="parent"
@@ -482,12 +482,12 @@
 
         <ImageButton
             android:id="@+id/ibImages"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_marginEnd="3dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_legend_show_images"
-            android:padding="6dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_legend_show_images"
             app:layout_constraintEnd_toStartOf="@+id/ibFull"
@@ -497,16 +497,16 @@
 
         <ImageButton
             android:id="@+id/ibFull"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="?android:attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/title_legend_show_full"
-            android:padding="3dp"
+            android:padding="13dp"
             android:scaleType="fitCenter"
             android:tooltipText="@string/title_legend_show_full"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/vSeparator"
-            app:srcCompat="@drawable/twotone_fullscreen_24"
+            app:srcCompat="@drawable/tide_fullscreen"
             app:tint="?attr/colorAccent" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 

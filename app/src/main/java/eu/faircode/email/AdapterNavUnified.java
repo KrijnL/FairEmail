@@ -108,11 +108,11 @@ public class AdapterNavUnified extends RecyclerView.Adapter<AdapterNavUnified.Vi
             view.setPaddingRelative(start, 0, 0, 0);
 
             if (folder.type == null)
-                ivItem.setImageResource(R.drawable.twotone_all_inbox_24);
+                ivItem.setImageResource(R.drawable.tide_all_inbox);
             else if (EntityFolder.INBOX.equals(folder.type))
                 ivItem.setImageResource(folder.folders > 1 && !folder.unified
-                        ? R.drawable.twotone_all_inbox_24
-                        : R.drawable.twotone_move_to_inbox_24);
+                        ? R.drawable.tide_all_inbox
+                        : R.drawable.tide_move_to_inbox);
             else if (EntityFolder.OUTBOX.equals(folder.type)) {
                 if ("syncing".equals(folder.sync_state))
                     ivItem.setImageResource(R.drawable.twotone_compare_arrows_24);

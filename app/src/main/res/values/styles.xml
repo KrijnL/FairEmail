@@ -309,6 +309,7 @@
         <item name="colorInfoBackground">@color/tideDarkPrimary</item>
         <item name="colorCardBackground">@color/tideDarkCardBackground</item>
         <item name="colorDrawerBackground">@color/tideDarkDrawerBackground</item>
+        <item name="colorDrawerScrim">@color/tideScrim</item>
         <item name="colorUnread">@color/tideDarkUnread</item>
         <item name="colorRead">@color/tideDarkRead</item>
     </style>

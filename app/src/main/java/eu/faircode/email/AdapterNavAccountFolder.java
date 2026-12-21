@@ -122,11 +122,11 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
             if (account.folderName == null) {
                 if ("connected".equals(account.state))
                     ivItem.setImageResource(account.primary
-                            ? R.drawable.twotone_folder_special_24
-                            : R.drawable.twotone_folder_done_24);
+                            ? R.drawable.tide_folder_special
+                            : R.drawable.tide_folder_done);
                 else
                     ivItem.setImageResource(account.backoff_until == null
-                            ? R.drawable.twotone_folder_24
+                            ? R.drawable.tide_folder
                             : R.drawable.twotone_update_24);
             } else {
                 if ("syncing".equals(account.folderSyncState))
@@ -134,11 +134,11 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
                 else if ("downloading".equals(account.folderSyncState))
                     ivItem.setImageResource(R.drawable.twotone_cloud_download_24);
                 else if (account.executing > 0)
-                    ivItem.setImageResource(R.drawable.twotone_dns_24);
+                    ivItem.setImageResource(R.drawable.tide_dns);
                 else
                     ivItem.setImageResource("connected".equals(account.folderState)
-                            ? R.drawable.twotone_folder_done_24
-                            : R.drawable.twotone_folder_24);
+                            ? R.drawable.tide_folder_done
+                            : R.drawable.tide_folder);
             }
 
             int count;

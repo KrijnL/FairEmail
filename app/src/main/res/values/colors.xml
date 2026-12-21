@@ -191,4 +191,5 @@
     <color name="tideDivider">#27282F</color>
     <color name="tideMuted">#999BA8</color>
     <color name="tideCompose">#6069D9</color>
+    <color name="tideScrim">#99000000</color>
 </resources>

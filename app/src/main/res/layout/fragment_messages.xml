@@ -446,7 +446,7 @@
                 app:backgroundTint="?attr/colorFabBackground"
                 app:layout_constraintBottom_toTopOf="@+id/sbThread"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:srcCompat="@drawable/twotone_reply_24_options"
+                app:srcCompat="@drawable/tide_reply"
                 app:tint="?attr/colorFabForeground" />
 
             <ImageButton
@@ -590,8 +590,10 @@
             <com.google.android.material.bottomnavigation.BottomNavigationView
                 android:id="@+id/bottom_navigation"
                 android:layout_width="match_parent"
-                android:layout_height="36dp"
-                android:background="?attr/colorPrimary"
+                android:layout_height="56dp"
+                android:background="?attr/colorCardBackground"
+                app:elevation="0dp"
+                app:itemIconSize="22dp"
                 app:itemIconTint="@color/action_foreground"
                 app:itemTextColor="@color/action_foreground"
                 app:labelVisibilityMode="unlabeled"
@@ -740,7 +742,7 @@
                 android:tooltipText="@string/title_reply"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:srcCompat="@drawable/twotone_reply_24_options"
+                app:srcCompat="@drawable/tide_reply"
                 app:tint="@color/action_foreground" />
 
             <ImageButton

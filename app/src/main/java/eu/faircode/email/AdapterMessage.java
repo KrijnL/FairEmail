@@ -2099,7 +2099,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     int fg = (shadow_highlight ? colorUnreadHighlight : colorAccent);
                     color = ColorUtils.blendARGB(colorCardBackground, fg, 0.125f);
                 }
-            } else if (!cards && tabular_unread_bg && message.unseen > 0)
+            } else if (!cards && viewType != ViewType.THREAD && tabular_unread_bg && message.unseen > 0)
                 color = ColorUtils.setAlphaComponent(colorSeparator, 127);
             else if (split)
                 color = ColorUtils.setAlphaComponent(textColorHighlightInverse, 127);
@@ -2470,12 +2470,12 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
 
                     ibImportance.setImageLevel(importance);
                     ibHide.setImageResource(message.ui_snoozed == null ? R.drawable.twotone_visibility_off_24 : R.drawable.twotone_visibility_24);
-                    ibSeen.setImageResource(message.ui_seen ? R.drawable.twotone_mail_24 : R.drawable.twotone_drafts_24);
+                    ibSeen.setImageResource(message.ui_seen ? R.drawable.tide_mail : R.drawable.tide_drafts);
                     ibTrash.setTag(delete);
-                    ibTrash.setImageResource(forever ? R.drawable.twotone_delete_forever_24 : R.drawable.twotone_delete_24);
+                    ibTrash.setImageResource(forever ? R.drawable.tide_delete_forever : R.drawable.tide_delete);
                     ibTrash.setImageTintList(ColorStateList.valueOf(outbox ? colorWarning : colorControlNormal));
-                    ibTrashBottom.setImageResource(forever ? R.drawable.twotone_delete_forever_24 : R.drawable.twotone_delete_24);
-                    ibInbox.setImageResource(inJunk ? R.drawable.twotone_report_off_24 : R.drawable.twotone_inbox_24);
+                    ibTrashBottom.setImageResource(forever ? R.drawable.tide_delete_forever : R.drawable.tide_delete);
+                    ibInbox.setImageResource(inJunk ? R.drawable.twotone_report_off_24 : R.drawable.tide_move_to_inbox);
 
                     ibUndo.setVisibility(outbox ? View.VISIBLE : View.GONE);
                     ibAnswer.setVisibility(!tools || outbox || (!expand_all && expand_one && !button_answer) || (!threading && !button_answer) || (swipe_reply && !button_answer) ? View.GONE : View.VISIBLE);
@@ -3056,7 +3056,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
 
             ibFull.setEnabled(Helper.hasWebView(context));
             ibFull.setImageTintList(ColorStateList.valueOf(Helper.hasWebView(context) ? colorAccent : colorSeparator));
-            ibFull.setImageResource(show_full ? R.drawable.twotone_fullscreen_exit_24 : R.drawable.twotone_fullscreen_24);
+            ibFull.setImageResource(show_full ? R.drawable.tide_fullscreen_exit : R.drawable.tide_fullscreen);
             ibFull.setContentDescription(context.getString(show_full
                     ? R.string.title_legend_show_reformatted
                     : R.string.title_legend_show_full));
@@ -3781,7 +3781,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             ibMoveBottom.setVisibility(button_extra ? ibMove.getVisibility() : View.GONE);
 
             ibSeenBottom.setImageResource(message.ui_seen
-                    ? R.drawable.twotone_mail_24 : R.drawable.twotone_drafts_24);
+                    ? R.drawable.tide_mail : R.drawable.tide_drafts);
             ibSeenBottom.setVisibility(message.uid != null ||
                     message.accountProtocol == EntityAccount.TYPE_POP
                     ? View.VISIBLE : View.INVISIBLE);
@@ -6481,7 +6481,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
 
             popupMenu.getMenu().findItem(R.id.menu_unseen)
                     .setTitle(message.ui_seen ? R.string.title_unseen : R.string.title_seen)
-                    .setIcon(message.ui_seen ? R.drawable.twotone_mail_24 : R.drawable.twotone_drafts_24)
+                    .setIcon(message.ui_seen ? R.drawable.tide_mail : R.drawable.tide_drafts)
                     .setEnabled(message.uid != null ||
                             message.accountProtocol != EntityAccount.TYPE_IMAP);
 
