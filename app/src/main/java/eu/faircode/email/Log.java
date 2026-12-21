@@ -236,6 +236,8 @@ public class Log {
     public static void breadcrumb(String name, Bundle args) {
         Map<String, String> crumb = new HashMap<>();
         for (String key : args.keySet()) {
+            if ("password".equalsIgnoreCase(key))
+                continue;
             Object value = args.get(key);
             if (value instanceof Boolean)
                 crumb.put(key, Boolean.toString((Boolean) value));

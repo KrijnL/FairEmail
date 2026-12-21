@@ -336,25 +336,16 @@ public class FragmentSetup extends FragmentBase implements SharedPreferences.OnS
 
                 int order = 1;
 
+                menu.add(Menu.NONE, R.string.tide_migadu, order++, R.string.tide_migadu)
+                        .setIcon(R.drawable.tide_mail);
+                menu.add(Menu.NONE, R.string.title_setup_gmail, order++, R.string.title_setup_google_sign_in)
+                        .setIcon(R.drawable.google_logo);
+
                 // OAuth
                 order = getMenuItems(menu, context, providers, order, false, debug);
 
                 menu.add(Menu.NONE, R.string.title_setup_other, order++, R.string.title_setup_other)
                         .setIcon(R.drawable.twotone_auto_fix_high_24);
-
-                // Gmail / account manager
-                {
-                    Resources res = context.getResources();
-                    String pkg = context.getPackageName();
-
-                    String gmail = getString(R.string.title_setup_android, getString(R.string.title_setup_gmail));
-                    SpannableString ss = new SpannableString(gmail);
-                    ss.setSpan(new RelativeSizeSpan(HtmlHelper.FONT_SMALL), 0, ss.length(), 0);
-                    MenuItem item = menu.add(Menu.FIRST, R.string.title_setup_gmail, order++, ss);
-                    int resid = res.getIdentifier("provider_gmail", "drawable", pkg);
-                    if (resid != 0)
-                        item.setIcon(resid);
-                }
 
                 order = getMenuItems(menu, context, providers, order, true, debug);
 
@@ -377,23 +368,10 @@ public class FragmentSetup extends FragmentBase implements SharedPreferences.OnS
 
                         int itemId = item.getItemId();
                         if (itemId == R.string.title_setup_gmail) {
-                            if (Helper.hasValidFingerprint(getContext()) || BuildConfig.DEBUG)
-                                lbm.sendBroadcast(new Intent(ActivitySetup.ACTION_QUICK_GMAIL));
-                            else
-                                new AlertDialog.Builder(getContext())
-                                        .setIcon(R.drawable.twotone_info_24)
-                                        .setTitle(item.getTitle())
-                                        .setMessage(R.string.title_setup_gmail_support)
-                                        .setNeutralButton(R.string.title_info, new DialogInterface.OnClickListener() {
-                                            @Override
-                                            public void onClick(DialogInterface dialog, int which) {
-                                                Helper.viewFAQ(getContext(), 6);
-                                            }
-                                        })
-                                        .setNegativeButton(android.R.string.cancel, null)
-                                        .show();
+                            lbm.sendBroadcast(new Intent(ActivitySetup.ACTION_QUICK_GMAIL));
                             return true;
-                        } else if (itemId == R.string.title_setup_other) {
+                        } else if (itemId == R.string.tide_migadu ||
+                                itemId == R.string.title_setup_other) {
                             lbm.sendBroadcast(new Intent(ActivitySetup.ACTION_QUICK_SETUP)
                                     .putExtra("title", itemId));
                             return true;
@@ -452,7 +430,7 @@ public class FragmentSetup extends FragmentBase implements SharedPreferences.OnS
                 String pkg = context.getPackageName();
 
                 for (EmailProvider provider : providers)
-                    if (provider.oauth != null &&
+                    if (!"gmail".equals(provider.id) && provider.oauth != null &&
                             (provider.oauth.enabled || (provider.debug && debug)) &&
                             !TextUtils.isEmpty(provider.oauth.clientId) &&
                             provider.alt == alt) {

@@ -934,6 +934,7 @@
     </provider>
     <provider
         name="Migadu"
+        id="migadu"
         domain="migadu\\.com"
         link="https://www.migadu.com/guides/index.html">
         <imap

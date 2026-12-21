@@ -98,6 +98,7 @@ public class FragmentQuickSetup extends FragmentBase {
     private TextView tvSmtpFingerprint;
     private TextView tvSmtpDnsNames;
 
+    private CheckBox cbCatchAll;
     private CheckBox cbUpdate;
     private Button btnSave;
     private ContentLoadingProgressBar pbSave;
@@ -116,7 +117,8 @@ public class FragmentQuickSetup extends FragmentBase {
 
     @Override
     public void onSaveInstanceState(Bundle outState) {
-        outState.putString("fair:password", tilPassword == null ? null : tilPassword.getEditText().getText().toString());
+        if (title != R.string.tide_migadu)
+            outState.putString("fair:password", tilPassword == null ? null : tilPassword.getEditText().getText().toString());
         outState.putParcelable("fair:best", bestProvider);
         outState.putParcelable("fair:args", bestArgs);
     }
@@ -197,6 +199,18 @@ public class FragmentQuickSetup extends FragmentBase {
                 Helper.view(v.getContext(), Uri.parse(Helper.PRIVACY_URI), false);
             }
         });
+
+        cbCatchAll = view.findViewById(R.id.cbCatchAll);
+        if (title == R.string.tide_migadu) {
+            TextView intro = view.findViewById(R.id.tvTitle);
+            intro.setText(R.string.tide_migadu_hint);
+            intro.setTypeface(Typeface.DEFAULT);
+            tvPrivacy.setText(R.string.tide_migadu_link);
+            tvPrivacy.setOnClickListener(v -> Helper.view(v.getContext(),
+                    Uri.parse("https://www.migadu.com/guides/wildcard/"), false));
+            cbCatchAll.setVisibility(View.VISIBLE);
+            view.findViewById(R.id.tvCatchAllHint).setVisibility(View.VISIBLE);
+        }
 
         etEmail.addTextChangedListener(new TextWatcher() {
             @Override
@@ -332,7 +346,7 @@ public class FragmentQuickSetup extends FragmentBase {
         String email = etEmail.getText().toString().trim();
         String password = tilPassword.getEditText().getText().toString();
 
-        if (EntityAccount.isTestUser(getContext(), email)) {
+        if (title == R.string.title_setup_other && EntityAccount.isTestUser(getContext(), email)) {
             EntityAccount.createTestAccount(this, email, new Runnable() {
                 @Override
                 public void run() {
@@ -377,6 +391,9 @@ public class FragmentQuickSetup extends FragmentBase {
         args.putString("email", email);
         args.putString("password", password);
         args.putBoolean("update", cbUpdate.isChecked());
+        if (title == R.string.tide_migadu)
+            args.putString("preset", "migadu");
+        args.putBoolean("catch_all", title == R.string.tide_migadu && cbCatchAll.isChecked());
         args.putBoolean("check", check);
         args.putParcelable("best", bestProvider);
 
@@ -424,7 +441,10 @@ public class FragmentQuickSetup extends FragmentBase {
 
                 Throwable fail = null;
                 List<EmailProvider> providers;
-                if (best == null)
+                String preset = args.getString("preset");
+                if (preset != null)
+                    providers = Arrays.asList(EmailProvider.getBuiltInProvider(context, preset));
+                else if (best == null)
                     providers = EmailProvider.fromEmail(context, email, EmailProvider.Discover.ALL,
                             new EmailProvider.IDiscovery() {
                                 @Override
@@ -444,7 +464,9 @@ public class FragmentQuickSetup extends FragmentBase {
                             args.putParcelable("provider", provider);
 
                         List<String> users;
-                        if (provider.user == EmailProvider.UserType.LOCAL)
+                        if (preset != null)
+                            users = Arrays.asList(email);
+                        else if (provider.user == EmailProvider.UserType.LOCAL)
                             users = Arrays.asList(username, email);
                         else if (provider.user == EmailProvider.UserType.VALUE) {
                             String user = provider.username;
@@ -480,6 +502,8 @@ public class FragmentQuickSetup extends FragmentBase {
                                             null, null);
                                     break;
                                 } catch (EmailService.UntrustedException ex) {
+                                    if (preset != null)
+                                        throw ex;
                                     imap_certificate = ex.getCertificate();
                                     imap_fingerprint = EntityCertificate.getKeyFingerprint(imap_certificate);
                                     iservice.connect(
@@ -587,6 +611,8 @@ public class FragmentQuickSetup extends FragmentBase {
                                         user, password,
                                         null, null);
                             } catch (EmailService.UntrustedException ex) {
+                                if (preset != null)
+                                    throw ex;
                                 smtp_certificate = ex.getCertificate();
                                 smtp_fingerprint = EntityCertificate.getKeyFingerprint(smtp_certificate);
                                 iservice.connect(
@@ -615,7 +641,9 @@ public class FragmentQuickSetup extends FragmentBase {
 
                             if (args.getBoolean("update")) {
                                 List<EntityAccount> accounts = db.account().getAccounts(user, EntityAccount.TYPE_IMAP);
-                                if (accounts != null && accounts.size() == 1)
+                                if (preset != null)
+                                    update = TideAccounts.match(context, accounts, provider.imap, aencryption, AUTH_TYPE_PASSWORD);
+                                else if (accounts != null && accounts.size() == 1)
                                     update = accounts.get(0);
                             }
 
@@ -689,6 +717,10 @@ public class FragmentQuickSetup extends FragmentBase {
                                 identity.synchronize = true;
                                 identity.primary = true;
                                 identity.max_size = max_size;
+                                if (args.getBoolean("catch_all")) {
+                                    identity.sender_extra = true;
+                                    identity.sender_extra_regex = ".*";
+                                }
 
                                 identity.id = db.identity().insertIdentity(identity);
                                 EntityLog.log(context, "Quick added identity=" + identity.name + " email=" + identity.email);
@@ -701,9 +733,14 @@ public class FragmentQuickSetup extends FragmentBase {
                                 db.account().setAccountFingerprint(update.id, imap_fingerprint,
                                         BuildConfig.PLAY_STORE_RELEASE && !TextUtils.isEmpty(imap_fingerprint));
 
-                                db.identity().setIdentityPassword(update.id, update.user, password, update.auth_type, AUTH_TYPE_PASSWORD, null);
-                                db.identity().setIdentityFingerprint(update.id, smtp_fingerprint,
-                                        BuildConfig.PLAY_STORE_RELEASE && !TextUtils.isEmpty(smtp_fingerprint));
+                                if (preset == null) {
+                                    db.identity().setIdentityPassword(update.id, update.user, password, update.auth_type, AUTH_TYPE_PASSWORD, null);
+                                    db.identity().setIdentityFingerprint(update.id, smtp_fingerprint,
+                                            BuildConfig.PLAY_STORE_RELEASE && !TextUtils.isEmpty(smtp_fingerprint));
+                                } else {
+                                    TideAccounts.updateIdentities(context, db, update, provider.smtp,
+                                            iencryption, password, args.getBoolean("catch_all"));
+                                }
                             }
 
                             db.setTransactionSuccessful();
@@ -742,6 +779,7 @@ public class FragmentQuickSetup extends FragmentBase {
                 boolean check = args.getBoolean("check");
                 if (check) {
                     bestProvider = result;
+                    args.remove("password");
                     bestArgs = args;
                     showResult(bestProvider, bestArgs);
                 } else {

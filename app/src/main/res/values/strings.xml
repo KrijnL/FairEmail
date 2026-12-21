@@ -3067,4 +3067,12 @@
     <string name="fingerprint_fdroid" translatable="false">77CD40058858DC3A38523E01C227A39AA019F88B</string>
     <string name="fingerprint_amazon" translatable="false">200D0AA43A8ADBC7BB8237023C1553F4753CA7D2</string>
     <string name="public_key" translatable="false">MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtFbxEbzL8u5accPGgBw/XdyiSS5BBE6ZQ9ELpKyJ/OQN+kdYniCAOw3lsQ/GuJScy4Y2HobqbBgLL8GLHG+Yu2EHC9dLjA3v2Mc25vvnfn86BsrpQvz1poN2n+roTBdq09FWbtebJ8m0hDBVmtfRi7RhTKIL4No3kodLhksdnucKjcFheubebWKgpmvbmw7NwuELhaZmyhw8WTtnQ4rZPMhjY1JJZgzwNExXgD7zzg4pJPkuQlfkuRkkvBpHpi3C7VDnYjrBlLHngI4wv3wxQBVwJqlvAT9PmX8dOVnTsWWdJdLQBZVWphuqVY54kjBIovN+o8w03WjsV9QiOQq+XwIDAQAB</string>
+    <string name="tide_migadu" translatable="false">Migadu</string>
+    <string name="tide_migadu_hint">Enter your full mailbox address, including your own domain, and your Migadu mailbox password. Tide connects directly to Migadu over TLS.</string>
+    <string name="tide_wildcard">Reply from the address that received the message</string>
+    <string name="tide_wildcard_hint">Only enable this for a domain you control. Configure catch-all delivery and Wildcard Sending in Migadu first. Check From before sending a reply.</string>
+    <string name="tide_migadu_link">Wildcard Sending guide</string>
+    <string name="tide_update_manual">This mailbox has custom server settings. Update it in Settings → Accounts or turn off updating existing accounts.</string>
+    <string name="tide_google_hint">Choose a Google account on this device. Android handles sign-in and asks for Gmail access. You need Google Play services and an account permitted to use Tide.</string>
+    <string name="tide_google_unavailable">Google sign-in requires the Google account service. Add your Google account in Android Settings on a device with Google Play services.</string>
 </resources>

@@ -300,8 +300,7 @@ public class EmailService implements AutoCloseable {
         boolean idle_done = prefs.getBoolean("idle_done", true);
         properties.put("mail.idledone", Boolean.toString(idle_done));
 
-        if (debug && BuildConfig.DEBUG)
-            properties.put("mail.debug.auth", "true");
+        properties.put("mail.debug.auth", "false");
 
         boolean starttls = (encryption == ENCRYPTION_STARTTLS);
 

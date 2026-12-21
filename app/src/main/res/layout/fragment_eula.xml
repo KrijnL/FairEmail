@@ -33,8 +33,8 @@
 
         <Button
             android:id="@+id/btnOk"
-            android:backgroundTint="?attr/colorFabBackground"
-            android:textColor="?attr/colorFabForeground"
+            android:backgroundTint="@color/tideCompose"
+            android:textColor="@color/white"
             android:minWidth="128dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

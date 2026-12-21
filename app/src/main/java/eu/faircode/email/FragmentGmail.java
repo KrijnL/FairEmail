@@ -30,6 +30,7 @@ import android.accounts.AccountManager;
 import android.accounts.AccountManagerCallback;
 import android.accounts.AccountManagerFuture;
 import android.accounts.AuthenticatorException;
+import android.accounts.AuthenticatorDescription;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -99,7 +100,7 @@ public class FragmentGmail extends FragmentBase {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Bundle args = getArguments();
+        Bundle args = getArguments() == null ? Bundle.EMPTY : getArguments();
         personal = args.getString("personal");
         address = args.getString("address");
         pop = args.getBoolean("pop", false);
@@ -188,6 +189,13 @@ public class FragmentGmail extends FragmentBase {
                     etName.clearFocus();
                     Helper.hideKeyboard(view);
 
+                    boolean google = false;
+                    for (AuthenticatorDescription auth : AccountManager.get(v.getContext()).getAuthenticatorTypes())
+                        if (TYPE_GOOGLE.equals(auth.type))
+                            google = true;
+                    if (!google)
+                        throw new IllegalArgumentException(getString(R.string.tide_google_unavailable));
+
                     Intent intent = newChooseAccountIntent(
                             null,
                             null,
@@ -220,13 +228,7 @@ public class FragmentGmail extends FragmentBase {
             }
         });
 
-        tvAppPassword.setPaintFlags(tvAppPassword.getPaintFlags() | Paint.UNDERLINE_TEXT_FLAG);
-        tvAppPassword.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Helper.viewFAQ(v.getContext(), 6);
-            }
-        });
+        tvAppPassword.setVisibility(View.GONE);
 
         btnSupport.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -237,7 +239,8 @@ public class FragmentGmail extends FragmentBase {
 
         // Initialize
         Helper.setViewsEnabled(view, false);
-        tvTitle.setText(getString(R.string.title_setup_oauth_rationale, "Gmail"));
+        tvTitle.setText(R.string.tide_google_hint);
+        btnSelect.setText(R.string.title_setup_google_sign_in);
         etName.setText(personal);
         cbPop.setChecked(false);
         cbRecent.setChecked(false);
@@ -283,8 +286,9 @@ public class FragmentGmail extends FragmentBase {
     }
 
     private void setGranted(boolean granted) {
-        btnGrant.setEnabled(!granted);
-        tvGranted.setVisibility(granted ? View.VISIBLE : View.GONE);
+        btnGrant.setVisibility(granted ? View.GONE : View.VISIBLE);
+        view.findViewById(R.id.tvGrantHint).setVisibility(granted ? View.GONE : View.VISIBLE);
+        tvGranted.setVisibility(View.GONE);
 
         etName.setEnabled(granted);
         cbPop.setEnabled(granted);
@@ -318,6 +322,12 @@ public class FragmentGmail extends FragmentBase {
     private void onAccountSelected(Intent data) {
         String name = data.getStringExtra(AccountManager.KEY_ACCOUNT_NAME);
         String type = data.getStringExtra(AccountManager.KEY_ACCOUNT_TYPE);
+
+        if (!TYPE_GOOGLE.equals(type) || TextUtils.isEmpty(name)) {
+            tvError.setText(R.string.tide_google_unavailable);
+            grpError.setVisibility(View.VISIBLE);
+            return;
+        }
 
         final Handler handler = getMainHandler();
         final String disabled = getString(R.string.title_setup_advanced_protection);
@@ -451,9 +461,7 @@ public class FragmentGmail extends FragmentBase {
                 int at = user.indexOf('@');
                 String username = user.substring(0, at);
 
-                EmailProvider provider = EmailProvider
-                        .fromDomain(context, "gmail.com", EmailProvider.Discover.ALL)
-                        .get(0);
+                EmailProvider provider = EmailProvider.getBuiltInProvider(context, "gmail");
                 if (provider.pop == null)
                     pop = false;
 
@@ -502,8 +510,7 @@ public class FragmentGmail extends FragmentBase {
 
                     if (args.getBoolean("update")) {
                         List<EntityAccount> accounts = db.account().getAccounts(user, protocol);
-                        if (accounts != null && accounts.size() == 1)
-                            update = accounts.get(0);
+                        update = TideAccounts.match(context, accounts, inbound, aencryption, AUTH_TYPE_GMAIL);
                     }
 
                     if (update == null) {
@@ -584,7 +591,7 @@ public class FragmentGmail extends FragmentBase {
                         EntityLog.log(context, "Gmail update account=" + update.name);
                         db.account().setAccountSynchronize(update.id, true);
                         db.account().setAccountPassword(update.id, password, AUTH_TYPE_GMAIL, null);
-                        db.identity().setIdentityPassword(update.id, update.user, password, update.auth_type, AUTH_TYPE_GMAIL, null);
+                        TideAccounts.updateIdentities(context, db, update, provider.smtp, iencryption, password, false);
                     }
 
                     db.setTransactionSuccessful();

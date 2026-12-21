@@ -374,6 +374,16 @@ public class EmailProvider implements Parcelable {
         return (value == null ? defaultValue : Integer.parseInt(value));
     }
 
+    // Imported profiles must not redirect credentials from the dedicated setup screens.
+    static EmailProvider getBuiltInProvider(Context context, String id) throws FileNotFoundException {
+        try (android.content.res.XmlResourceParser xml = context.getResources().getXml(R.xml.providers)) {
+            for (EmailProvider provider : parseProfiles(xml))
+                if (id.equals(provider.id))
+                    return provider;
+        }
+        throw new FileNotFoundException("provider id=" + id);
+    }
+
     static EmailProvider getProvider(Context context, String id) throws FileNotFoundException {
         if (id != null)
             for (EmailProvider provider : loadProfiles(context))
