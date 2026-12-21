@@ -3077,4 +3077,6 @@
     <string name="tide_google_unavailable">Google sign-in requires the Google account service. Add your Google account in Android Settings on a device with Google Play services.</string>
     <string name="tide_unread_count">%1$s unread</string>
     <string name="tide_all_inboxes">All inboxes</string>
+    <string name="tide_restore_folder">Always show folder</string>
+    <string name="tide_all">All</string>
 </resources>

@@ -664,6 +664,14 @@ public class FragmentMessages extends FragmentBase
 
         view = (ViewGroup) inflater.inflate(R.layout.fragment_messages, container, false);
 
+        if ((viewType == AdapterMessage.ViewType.UNIFIED || viewType == AdapterMessage.ViewType.FOLDER)
+                && (type == null || EntityFolder.INBOX.equals(type))) {
+            view.findViewById(R.id.tideFilters).setVisibility(View.VISIBLE);
+            for (int id : new int[]{R.id.tideAll, R.id.tideUnreadOnly, R.id.tideStarred})
+                view.findViewById(id).setOnClickListener(v -> selectInboxFilter(v.getId()));
+            updateInboxFilters();
+        }
+
         // Get controls
         swipeRefresh = view.findViewById(R.id.swipeRefresh);
         tvAirplane = view.findViewById(R.id.tvAirplane);
@@ -981,7 +989,14 @@ public class FragmentMessages extends FragmentBase
                         super.getItemOffsets(outRect, view, parent, state);
                 }
             };
-            itemDecorator.setDrawable(getContext().getDrawable(R.drawable.divider));
+            Drawable divider = getContext().getDrawable(R.drawable.divider);
+            if (!PreferenceManager.getDefaultSharedPreferences(requireContext()).getBoolean("compact", false) && viewType != AdapterMessage.ViewType.THREAD) {
+                int start = Helper.dp2pixels(getContext(), 61);
+                int end = Helper.dp2pixels(getContext(), 16);
+                boolean rtl = getResources().getConfiguration().getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
+                divider = new android.graphics.drawable.InsetDrawable(divider, rtl ? end : start, 0, rtl ? start : end, 0);
+            }
+            itemDecorator.setDrawable(divider);
             rvMessage.addItemDecoration(itemDecorator);
         }
 
@@ -6702,6 +6717,7 @@ public class FragmentMessages extends FragmentBase
     @Override
     public void onPrepareOptionsMenu(Menu menu) {
         try {
+            updateInboxFilters();
             boolean drafts = EntityFolder.DRAFTS.equals(type);
             boolean outbox = EntityFolder.OUTBOX.equals(type);
             boolean sent = EntityFolder.SENT.equals(type);
@@ -6738,8 +6754,9 @@ public class FragmentMessages extends FragmentBase
                     (viewType == AdapterMessage.ViewType.UNIFIED ||
                             (viewType == AdapterMessage.ViewType.FOLDER && !outbox));
 
-            boolean filter_active = (filter_seen || filter_unseen ||
-                    filter_flagged || filter_unflagged ||
+            boolean hasTabs = view != null && view.findViewById(R.id.tideFilters).getVisibility() == View.VISIBLE;
+            boolean filter_active = ((!hasTabs && (filter_seen || filter_unflagged)) ||
+                    filter_unseen || filter_flagged ||
                     filter_unknown ||
                     (language_detection && !TextUtils.isEmpty(filter_language)));
             int filterColor = Helper.resolveColor(context, androidx.appcompat.R.attr.colorAccent);
@@ -7204,6 +7221,36 @@ public class FragmentMessages extends FragmentBase
         prefs.edit().putBoolean(getSortOrder(context, viewType, type), ascending).apply();
         adapter.setAscending(ascending);
         invalidateOptionsMenu();
+        loadMessages(true);
+    }
+
+    private void updateInboxFilters() {
+        if (view == null || view.findViewById(R.id.tideFilters).getVisibility() != View.VISIBLE)
+            return;
+        Context context = view.getContext();
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        boolean unread = prefs.getBoolean(getFilter(context, "seen", viewType, type), false);
+        boolean starred = prefs.getBoolean(getFilter(context, "unflagged", viewType, type), false);
+        boolean custom = prefs.getBoolean(getFilter(context, "unseen", viewType, type), false) ||
+                prefs.getBoolean(getFilter(context, "flagged", viewType, type), false);
+        view.findViewById(R.id.tideAll).setSelected(!custom && !unread && !starred);
+        view.findViewById(R.id.tideUnreadOnly).setSelected(!custom && unread);
+        view.findViewById(R.id.tideStarred).setSelected(!custom && starred);
+    }
+
+    private void selectInboxFilter(int id) {
+        Context context = requireContext();
+        // Keep advanced filters such as language and snoozed mail intact.
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+                .putBoolean(getFilter(context, "seen", viewType, type), id == R.id.tideUnreadOnly)
+                .putBoolean(getFilter(context, "unflagged", viewType, type), id == R.id.tideStarred)
+                .putBoolean(getFilter(context, "unseen", viewType, type), false)
+                .putBoolean(getFilter(context, "flagged", viewType, type), false)
+                .apply();
+        updateInboxFilters();
+        invalidateOptionsMenu();
+        if (selectionTracker != null)
+            selectionTracker.clearSelection();
         loadMessages(true);
     }
 

@@ -456,6 +456,9 @@ public interface DaoFolder {
     @Query("UPDATE folder SET hide = :hide WHERE id = :id AND NOT (hide IS :hide)")
     int setFolderHide(long id, boolean hide);
 
+    @Query("UPDATE folder SET hide = 0, hide_seen = 0 WHERE id = :id")
+    int restoreFolderVisibility(long id);
+
     @Query("UPDATE folder" +
             " SET auto_classify_source = :source, auto_classify_target = :target" +
             " WHERE id = :id" +

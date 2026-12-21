@@ -615,6 +615,9 @@ public class AdapterFolder extends RecyclerView.Adapter<AdapterFolder.ViewHolder
             ss.setSpan(new RelativeSizeSpan(0.9f), 0, ss.length(), 0);
             popupMenu.getMenu().add(Menu.NONE, 0, 0, ss).setEnabled(false);
 
+            if (folder.selectable && (folder.hide || folder.isHidden(false)))
+                popupMenu.getMenu().add(Menu.NONE, R.string.tide_restore_folder, order++, R.string.tide_restore_folder);
+
             if (folder.selectable)
                 popupMenu.getMenu().add(Menu.NONE, R.string.title_synchronize_now, order++, R.string.title_synchronize_now);
 
@@ -847,8 +850,8 @@ public class AdapterFolder extends RecyclerView.Adapter<AdapterFolder.ViewHolder
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
                             onActionDeleteChannel();
                         return true;
-                    } else if (itemId == R.string.title_hide_folder) {
-                        onActionHide();
+                    } else if (itemId == R.string.title_hide_folder || itemId == R.string.tide_restore_folder) {
+                        onActionHide(itemId == R.string.tide_restore_folder);
                         return true;
                     } else if (itemId == R.string.title_create_sub_folder) {
                         onActionCreateFolder();
@@ -1414,9 +1417,10 @@ public class AdapterFolder extends RecyclerView.Adapter<AdapterFolder.ViewHolder
                     folder.deleteNotificationChannel(context);
                 }
 
-                private void onActionHide() {
+                private void onActionHide(boolean restore) {
                     Bundle args = new Bundle();
                     args.putLong("id", folder.id);
+                    args.putBoolean("restore", restore);
                     args.putBoolean("hide", !folder.hide);
 
                     new SimpleTask<Void>() {
@@ -1426,7 +1430,10 @@ public class AdapterFolder extends RecyclerView.Adapter<AdapterFolder.ViewHolder
                             boolean hide = args.getBoolean("hide");
 
                             DB db = DB.getInstance(context);
-                            db.folder().setFolderHide(id, hide);
+                            if (args.getBoolean("restore"))
+                                db.folder().restoreFolderVisibility(id);
+                            else
+                                db.folder().setFolderHide(id, hide);
 
                             return null;
                         }

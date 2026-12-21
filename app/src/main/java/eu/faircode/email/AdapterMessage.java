@@ -46,6 +46,7 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.text.LineBreaker;
 import android.net.Uri;
 import android.os.Build;
@@ -238,6 +239,9 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
     private boolean unmetered;
 
     private int colorCardBackground;
+    private static final int[] senderTints = {
+            0xffaaa4ff, 0xff78cec1, 0xffe6aa86, 0xff90b7ff, 0xffe798b8, 0xffb7ca7b
+    };
     private int colorStripeWidth;
     private int colorAccent;
     private int textColorPrimary;
@@ -384,6 +388,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         private ImageButton ibSigned;
         private ImageButton ibEncrypted;
         private View tideUnread;
+        private TextView tideSender;
+        private View senderGutter;
         private TextView tvFrom;
         private TextView tvSize;
         private TextView tvTime;
@@ -767,6 +773,13 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             ibExpander = itemView.findViewById(R.id.ibExpander);
             ibFlagged = itemView.findViewById(R.id.ibFlagged);
             tideUnread = itemView.findViewById(R.id.tideUnread);
+            if (tideUnread != null && AdapterMessage.this.viewType != ViewType.THREAD) {
+                tideSender = itemView.findViewById(R.id.tideSender);
+                senderGutter = itemView.findViewById(R.id.paddingStart);
+                GradientDrawable tile = new GradientDrawable();
+                tile.setCornerRadius(Helper.dp2pixels(context, 12));
+                tideSender.setBackground(tile);
+            }
             ibAvatar = itemView.findViewById(R.id.ibAvatar);
             ibVerified = itemView.findViewById(R.id.ibVerified);
             ibAuth = itemView.findViewById(R.id.ibAuth);
@@ -817,7 +830,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             }
 
             if (tvSubject != null) {
-                tvSubject.setTextColor(colorSubject);
+                tvSubject.setTextColor(AdapterMessage.this.viewType == ViewType.THREAD ? textColorPrimary : colorSubject);
 
                 boolean full = "full".equals(subject_ellipsize);
                 tvSubject.setSingleLine(!full);
@@ -1540,6 +1553,19 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                         false));
             }
 
+            if (tideSender != null) {
+                String name = tvFrom.getText().toString().trim();
+                int start = 0;
+                while (start < name.length() && !Character.isLetterOrDigit(name.codePointAt(start)))
+                    start += Character.charCount(name.codePointAt(start));
+                tideSender.setText(start == name.length() ? "?" :
+                        name.substring(start, name.offsetByCodePoints(start, 1)).toUpperCase(Locale.ROOT));
+                int tint = senderTints[Math.abs(name.hashCode() % senderTints.length)];
+                ((GradientDrawable) tideSender.getBackground()).setColor(ColorUtils.setAlphaComponent(tint, 36));
+                tideSender.setTextColor(ColorUtils.calculateLuminance(colorCardBackground) < 0.5
+                        ? tint : ColorUtils.blendARGB(tint, Color.BLACK, 0.54f));
+                showSenderTile(!avatars);
+            }
             tvFrom.setPaintFlags(tvFrom.getPaintFlags() & ~Paint.UNDERLINE_TEXT_FLAG);
             tvSize.setText(message.totalSize == null ? null : Helper.humanReadableByteCount(message.totalSize));
             tvSize.setVisibility(
@@ -2041,7 +2067,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             if (textSize != 0) {
                 float fz_sender = (font_size_sender == null ? textSize * 0.9f : font_size_sender);
                 float fz_subject = (font_size_subject == null ? textSize : font_size_subject) *
-                        (viewType == ViewType.THREAD ? 1.03f : 0.88f);
+                        (viewType == ViewType.THREAD ? 1.15f : 0.88f);
                 tvFrom.setTextSize(TypedValue.COMPLEX_UNIT_PX, fz_sender);
                 tvSubject.setTextSize(TypedValue.COMPLEX_UNIT_PX, fz_subject);
 
@@ -2106,7 +2132,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     color = ColorUtils.blendARGB(colorCardBackground, fg, 0.125f);
                 }
             } else if (!cards && viewType != ViewType.THREAD && tabular_unread_bg && message.unseen > 0)
-                color = ColorUtils.setAlphaComponent(colorAccent, 16);
+                color = ColorUtils.setAlphaComponent(colorAccent, 11);
             else if (split)
                 color = ColorUtils.setAlphaComponent(textColorHighlightInverse, 127);
             else if (flags_background && flagged && !expanded)
@@ -2115,6 +2141,24 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             card.setCardBackgroundColor(color);
 
             ibFlagged.setVisibility(flags || message.ui_flagged ? View.VISIBLE : View.GONE);
+        }
+
+        private void showSenderTile(boolean show) {
+            if (tideSender == null)
+                return;
+            tideSender.setVisibility(show ? View.VISIBLE : View.GONE);
+            ViewGroup.LayoutParams gutter = senderGutter.getLayoutParams();
+            int width = Helper.dp2pixels(context, show ? 55 : 19);
+            if (gutter.width != width) {
+                gutter.width = width;
+                senderGutter.setLayoutParams(gutter);
+                ConstraintLayout.LayoutParams dot = (ConstraintLayout.LayoutParams) tideUnread.getLayoutParams();
+                dot.startToStart = show ? ConstraintLayout.LayoutParams.UNSET : R.id.paddingStart;
+                dot.endToEnd = show ? R.id.tideSender : R.id.paddingStart;
+                dot.topToTop = show ? R.id.tideSender : R.id.tvFrom;
+                dot.bottomToBottom = show ? ConstraintLayout.LayoutParams.UNSET : R.id.tvFrom;
+                tideUnread.setLayoutParams(dot);
+            }
         }
 
         private void bindContactInfo(TupleMessageEx message, ContactInfo[] info, Address[] addresses) {
@@ -2136,6 +2180,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     ibAvatar.setEnabled(lookupUri != null || BuildConfig.DEBUG);
                 }
                 ibAvatar.setVisibility(main == null || !main.hasPhoto() ? View.GONE : View.VISIBLE);
+                showSenderTile(main == null || !main.hasPhoto());
 
                 if (main != null && "vmc".equals(main.getType()) &&
                         (Boolean.TRUE.equals(message.auth) ||
@@ -8606,7 +8651,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         this.reverse_addresses = prefs.getBoolean("reverse_addresses", true);
         this.reverse_always = prefs.getBoolean("reverse_always", false);
 
-        this.subject_top = prefs.getBoolean("subject_top", false);
+        this.subject_top = prefs.getBoolean("subject_top", viewType == ViewType.THREAD && !compact);
 
         int fz_sender = prefs.getInt("font_size_sender", -1);
         if (fz_sender >= 0)
@@ -9418,6 +9463,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
     @NonNull
     public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View view = inflater.inflate(viewType, parent, false);
+        if (viewType == R.layout.item_message_normal && this.viewType == ViewType.THREAD && subject_top)
+            layoutReaderHeader(view);
         if (align_header &&
                 (viewType == R.layout.item_message_compact ||
                         viewType == R.layout.item_message_normal)) {
@@ -9431,6 +9478,37 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             }
         }
         return new ViewHolder(view, viewType);
+    }
+
+    private void layoutReaderHeader(View header) {
+        // Use the full first line for the subject. Time and size belong beside the sender.
+        ConstraintLayout.LayoutParams gutter = (ConstraintLayout.LayoutParams)
+                header.findViewById(R.id.paddingStart).getLayoutParams();
+        gutter.startToEnd = R.id.vwColor;
+        gutter.width = Helper.dp2pixels(context, 14);
+
+        ConstraintLayout.LayoutParams chevron = (ConstraintLayout.LayoutParams)
+                header.findViewById(R.id.ibExpander).getLayoutParams();
+        chevron.startToEnd = ConstraintLayout.LayoutParams.UNSET;
+        chevron.endToStart = R.id.ibFlagged;
+        chevron.topToTop = R.id.tvFrom;
+        chevron.bottomToBottom = R.id.tvFrom;
+        chevron.width = Helper.dp2pixels(context, 36);
+
+        ConstraintLayout.LayoutParams first = (ConstraintLayout.LayoutParams)
+                header.findViewById(R.id.tvFrom).getLayoutParams();
+        first.endToStart = R.id.ibExpander;
+        ConstraintLayout.LayoutParams second = (ConstraintLayout.LayoutParams)
+                header.findViewById(R.id.tvSubject).getLayoutParams();
+        second.endToStart = R.id.tvSize;
+        second.topMargin = Helper.dp2pixels(context, 8);
+        for (int id : new int[]{R.id.tvSize, R.id.tvTime}) {
+            ConstraintLayout.LayoutParams meta = (ConstraintLayout.LayoutParams)
+                    header.findViewById(id).getLayoutParams();
+            meta.topToBottom = ConstraintLayout.LayoutParams.UNSET;
+            meta.topToTop = R.id.tvSubject;
+            meta.bottomToBottom = R.id.tvSubject;
+        }
     }
 
     @Override

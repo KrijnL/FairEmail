@@ -362,6 +362,37 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvMotd" />
 
+            <LinearLayout
+                android:id="@+id/tideFilters"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="14dp"
+                android:layout_marginVertical="6dp"
+                android:background="@drawable/tide_filter_track"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
+                android:padding="3dp"
+                android:visibility="gone"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/vSeparatorMod">
+
+                <TextView
+                    android:id="@+id/tideAll"
+                    style="@style/TideSegment"
+                    android:text="@string/tide_all" />
+
+                <TextView
+                    android:id="@+id/tideUnreadOnly"
+                    style="@style/TideSegment"
+                    android:text="@string/title_filter_unseen" />
+
+                <TextView
+                    android:id="@+id/tideStarred"
+                    style="@style/TideSegment"
+                    android:text="@string/title_filter_flagged" />
+            </LinearLayout>
+
             <include
                 android:id="@+id/inGroup"
                 layout="@layout/item_group"
@@ -369,7 +400,7 @@
                 android:layout_height="wrap_content"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/vSeparatorMod" />
+                app:layout_constraintTop_toBottomOf="@id/tideFilters" />
 
             <eu.faircode.email.ViewTextDelayed
                 android:id="@+id/tvNoEmail"
