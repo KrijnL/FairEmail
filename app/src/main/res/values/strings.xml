@@ -3080,6 +3080,8 @@
     <string name="tide_restore_folder">Always show folder</string>
     <string name="tide_all">All</string>
     <string name="tide_alias">Alias</string>
+    <string name="tide_accounts">Accounts</string>
+    <string name="tide_add_account">Add account</string>
     <string name="tide_settings_setup">Accounts and setup</string>
     <string name="tide_settings_general">General</string>
     <string name="tide_settings_mail">Mail</string>

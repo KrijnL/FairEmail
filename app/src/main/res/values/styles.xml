@@ -81,6 +81,7 @@
         <item name="colorCardBackground">@color/lightColorCardBackground</item>
 
         <item name="alertDialogTheme">@style/TideDialog</item>
+        <item name="buttonStyle">@style/buttonStyle</item>
         <item name="popupMenuStyle">@style/TidePopupMenu</item>
         <item name="actionOverflowMenuStyle">@style/TidePopupMenu.Overflow</item>
         <item name="listPopupWindowStyle">@style/TideListPopup</item>
@@ -161,6 +162,7 @@
         <item name="colorCardBackground">@color/darkColorCardBackground</item>
 
         <item name="alertDialogTheme">@style/TideDialog</item>
+        <item name="buttonStyle">@style/buttonStyle</item>
         <item name="popupMenuStyle">@style/TidePopupMenu</item>
         <item name="actionOverflowMenuStyle">@style/TidePopupMenu.Overflow</item>
         <item name="listPopupWindowStyle">@style/TideListPopup</item>
@@ -665,12 +667,29 @@
 
     <style name="buttonStyle" parent="Base.Widget.AppCompat.Button">
         <item name="android:textAppearance">@style/TextAppearance.AppCompat.Medium</item>
+        <item name="android:background">@drawable/tide_button</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
     </style>
 
     <style name="buttonStyleSmall" parent="Base.Widget.AppCompat.Button.Small">
         <item name="android:textAppearance">@style/TextAppearance.AppCompat.Small</item>
-        <item name="android:minHeight">0dp</item>
+        <item name="android:minHeight">40dp</item>
         <item name="android:minWidth">0dp</item>
+        <item name="android:background">@drawable/tide_button</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
     </style>
 
     <style name="buttonStyleToggle" parent="Base.Widget.AppCompat.Button">

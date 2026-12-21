@@ -54,6 +54,7 @@ import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.ImageButton;
 import android.widget.ScrollView;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -949,6 +950,26 @@ public class FragmentSetup extends FragmentBase implements SharedPreferences.OnS
             @Override
             public void onChanged(@Nullable List<EntityAccount> accounts) {
                 done = (accounts != null && accounts.size() > 0);
+
+                ViewGroup tideAccounts = getView().findViewById(R.id.tideAccounts);
+                tideAccounts.removeAllViews();
+                if (accounts != null)
+                    for (EntityAccount account : accounts) {
+                        View row = getLayoutInflater().inflate(R.layout.item_tide_setting, tideAccounts, false);
+                        row.setPadding(0, row.getPaddingTop(), 0, row.getPaddingBottom());
+                        ImageView icon = row.findViewById(R.id.ivIcon);
+                        icon.setImageResource(R.drawable.tide_account);
+                        if (account.color != null)
+                            icon.setImageTintList(ColorStateList.valueOf(account.color));
+                        ((TextView) row.findViewById(R.id.tvTitle)).setText(account.name);
+                        ((TextView) row.findViewById(R.id.tvHint)).setText(account.user);
+                        row.setOnClickListener(v -> LocalBroadcastManager.getInstance(v.getContext()).sendBroadcast(
+                                new Intent(ActivitySetup.ACTION_EDIT_ACCOUNT)
+                                        .putExtra("id", account.id)
+                                        .putExtra("protocol", account.protocol)));
+                        tideAccounts.addView(row);
+                    }
+                getView().findViewById(R.id.tvQuickIntro).setVisibility(done ? View.GONE : View.VISIBLE);
 
                 btnIdentity.setEnabled(done);
                 btnInbox.setEnabled(done);
