@@ -438,6 +438,7 @@ public class FragmentCompose extends FragmentBase {
         };
         tvDomain.setOnClickListener(editAlias);
         view.findViewById(R.id.tideAlias).setOnClickListener(editAlias);
+        view.findViewById(R.id.ibAlias).setOnClickListener(this::onAliasMenu);
         etTo = view.findViewById(R.id.etTo);
         ibToAdd = view.findViewById(R.id.ibToAdd);
         etCc = view.findViewById(R.id.etCc);
@@ -7839,9 +7840,9 @@ public class FragmentCompose extends FragmentBase {
                                     (identity == null || (identity.cc == null && identity.bcc == null)))
                                 args.putBoolean("remind_to", true);
 
-                            //if (TextUtils.isEmpty(draft.extra) &&
-                            //        identity != null && identity.sender_extra)
-                            //    args.putBoolean("remind_extra", true);
+                            if (TextUtils.isEmpty(draft.extra) && !TextUtils.isEmpty(draft.inreplyto) &&
+                                    identity != null && identity.sender_extra)
+                                args.putBoolean("remind_extra", TideAccounts.revealsPrimary(db, draft, identity));
 
                             List<Address> recipients = draft.getAllRecipients();
 
@@ -8703,6 +8704,50 @@ public class FragmentCompose extends FragmentBase {
 
     private void clearSearch() {
         HtmlHelper.clearComposingText(etBody);
+    }
+
+    private void onAliasMenu(View anchor) {
+        EntityIdentity identity = (EntityIdentity) spIdentity.getSelectedItem();
+        if (identity == null)
+            return;
+
+        Bundle args = new Bundle();
+        args.putLong("identity", identity.id);
+
+        new SimpleTask<List<String>>() {
+            @Override
+            protected List<String> onExecute(Context context, Bundle args) {
+                return TideAccounts.aliases(DB.getInstance(context), args.getLong("identity"));
+            }
+
+            @Override
+            protected void onExecuted(Bundle args, List<String> aliases) {
+                CharSequence domain = tvDomain.getText();
+                PopupMenuLifecycle popupMenu = new PopupMenuLifecycle(anchor.getContext(), getViewLifecycleOwner(), anchor);
+                Menu menu = popupMenu.getMenu();
+                for (int i = 0; i < aliases.size(); i++)
+                    menu.add(Menu.NONE, i, i, aliases.get(i) + domain);
+                menu.add(Menu.FIRST, aliases.size(), aliases.size(),
+                        getString(R.string.tide_alias_primary, etExtra.getHint() + domain.toString()));
+                menu.add(Menu.FIRST, aliases.size() + 1, aliases.size() + 1, R.string.tide_alias_random);
+                MenuCompat.setGroupDividerEnabled(menu, true);
+
+                popupMenu.setOnMenuItemClickListener(item -> {
+                    int id = item.getItemId();
+                    etExtra.setText(id < aliases.size() ? aliases.get(id)
+                            : id == aliases.size() ? null
+                            : UUID.randomUUID().toString().substring(0, 8));
+                    etExtra.setSelection(etExtra.length());
+                    return true;
+                });
+                popupMenu.show();
+            }
+
+            @Override
+            protected void onException(Bundle args, Throwable ex) {
+                Log.unexpectedError(getParentFragmentManager(), ex);
+            }
+        }.execute(this, args, "compose:aliases");
     }
 
     private AdapterView.OnItemSelectedListener identitySelected = new AdapterView.OnItemSelectedListener() {

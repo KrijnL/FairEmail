@@ -353,6 +353,22 @@ public interface DaoMessage {
             " LIMIT 20")
     List<String> getForwardAddresses(long account, long after);
 
+    @Query("SELECT extra FROM message" +
+            " WHERE identity = :identity" +
+            " AND extra IS NOT NULL AND extra <> ''" +
+            " GROUP BY extra" +
+            " ORDER BY MAX(received) DESC" +
+            " LIMIT 20")
+    List<String> getAliasesSent(long identity);
+
+    @Query("SELECT `to` FROM message" +
+            " WHERE account = :account" +
+            " AND `to` LIKE :domain" +
+            " GROUP BY `to`" +
+            " ORDER BY MAX(received) DESC" +
+            " LIMIT 200")
+    List<String> getAliasesReceived(long account, String domain);
+
     @Query("SELECT identity, COUNT(*) AS count" +
             " FROM message" +
             " WHERE folder = :folder" +

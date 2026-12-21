@@ -3080,4 +3080,8 @@
     <string name="tide_restore_folder">Always show folder</string>
     <string name="tide_all">All</string>
     <string name="tide_alias">Alias</string>
+    <string name="tide_alias_pick">Choose alias</string>
+    <string name="tide_alias_primary">Primary: %1$s</string>
+    <string name="tide_alias_random">New random alias</string>
+    <string name="tide_alias_dropped">This reply reveals your primary address. The message was sent to an alias.</string>
 </resources>

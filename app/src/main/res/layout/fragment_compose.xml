@@ -118,13 +118,28 @@
                     app:layout_constrainedWidth="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="18dp"
                     android:text="\@example.com"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
                     app:layout_constraintBottom_toBottomOf="@+id/etExtra"
-                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/ibAlias"
                     app:layout_constraintStart_toEndOf="@id/etExtra"
                     app:layout_constraintTop_toTopOf="@+id/etExtra" />
+
+                <ImageButton
+                    android:id="@+id/ibAlias"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="?android:attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/tide_alias_pick"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:tooltipText="@string/tide_alias_pick"
+                    app:layout_constraintBottom_toBottomOf="@id/etExtra"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/etExtra"
+                    app:srcCompat="@drawable/tide_down"
+                    app:tint="?attr/colorAccent" />
 
                 <TextView
                     android:id="@+id/ivToLegend"
@@ -669,7 +684,7 @@
                     android:id="@+id/grpExtra"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    app:constraint_referenced_ids="tideAlias,etExtra,tvDomain" />
+                    app:constraint_referenced_ids="tideAlias,etExtra,tvDomain,ibAlias" />
 
                 <androidx.constraintlayout.widget.Group
                     android:id="@+id/grpAddresses"

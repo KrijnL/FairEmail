@@ -602,7 +602,9 @@ public class FragmentDialogSend extends FragmentDialogBase {
                         to + extra > RECIPIENTS_WARNING ? R.attr.colorWarning : android.R.attr.textColorPrimary));
                 if (draft.identityColor != null && draft.identityColor != Color.TRANSPARENT)
                     tvViaTitle.setTextColor(draft.identityColor);
-                tvVia.setText(draft.identityEmail);
+                String alias = (TextUtils.isEmpty(draft.extra) || draft.identityEmail == null ? null
+                        : MessageHelper.getExtra(draft.identityEmail, draft.extra).second);
+                tvVia.setText(alias == null ? draft.identityEmail : alias);
 
                 cbPlainOnly.setChecked(draft.isPlainOnly() && !dsn);
                 cbReceipt.setChecked(draft.receipt_request != null && draft.receipt_request && !dsn);
