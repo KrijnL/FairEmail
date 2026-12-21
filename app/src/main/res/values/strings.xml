@@ -1,12 +1,12 @@
 <resources>
-    <string name="app_name" translatable="false">FairEmail</string>
+    <string name="app_name" translatable="false">Tide</string>
     <string name="app_copyright" translatable="false">Copyright &#x24B8; 2018–2026 by M. Bokhorst</string>
     <string name="app_search">FairEmail search</string>
     <string name="app_send_self">Send to self</string>
     <string name="app_answer" translatable="false">FairEmail template</string>
     <string name="app_changelog">Changelog</string>
-    <string name="app_welcome">FairEmail is an open source email app focused on privacy and security. For this reason some features might work differently from what you are used to.</string>
-    <string name="app_limitations">For example, messages are reformatted by default to remove unsafe elements and to improve readability, and opening links needs to be confirmed for safety. Both can be disabled if desired.</string>
+    <string name="app_welcome">Tide is an independent fork of FairEmail, an open source email app built for privacy.</string>
+    <string name="app_limitations">By default, Tide removes unsafe content from messages and asks before opening links. You can change both settings.</string>
     <string name="app_eula" translatable="false">THIS SOFTWARE IS PROVIDED BY THE AUTHOR \'\'AS IS\'\' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</string>
     <string name="app_unsupported">Bugs in the Android version of this particular device cause crashes</string>
     <string name="app_data_loss">All data may be lost</string>
@@ -209,7 +209,7 @@
     <string name="title_setup">Settings</string>
     <string name="title_setup_help">Help</string>
     <string name="title_setup_quick">Quick setup</string>
-    <string name="title_setup_intro">Setting up an account is just three steps and after that you can send and receive emails</string>
+    <string name="title_setup_intro">Add your first account in three steps. You can connect more accounts later.</string>
     <string name="title_setup_simple">There is no need to change any other options</string>
     <string name="title_setup_issue">FairEmail was developed to help you protect your privacy and represents literally thousands of hours of work. If you have any problems, please contact me first for support before leaving a bad review. I am happy to help!</string>
     <string name="title_setup_analytics">FairEmail does not display ads and does not track or analyze your behavior.</string>

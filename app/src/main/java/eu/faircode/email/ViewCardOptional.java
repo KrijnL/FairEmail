@@ -61,7 +61,7 @@ public class ViewCardOptional extends CardView {
 
         margin = Helper.dp2pixels(context, (padding + (cards ? 1 : 0)) * 3);
 
-        setRadius(cards ? margin : 0);
+        setRadius(cards && !compact ? Helper.dp2pixels(context, 16) : margin);
         setCardElevation(0);
         setCardBackgroundColor(Color.TRANSPARENT);
     }
@@ -70,7 +70,9 @@ public class ViewCardOptional extends CardView {
     protected void onAttachedToWindow() {
         if (cards) {
             ViewGroup.MarginLayoutParams lparam = (ViewGroup.MarginLayoutParams) getLayoutParams();
-            lparam.setMargins(margin, margin, margin, margin);
+            int inset = compact ? margin : margin * 2;
+            int gap = compact ? margin : margin / 2;
+            lparam.setMargins(inset, gap, inset, gap);
             setLayoutParams(lparam);
         }
 

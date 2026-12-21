@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="12dp"
+    android:padding="24dp"
     android:scrollbarStyle="outsideOverlay"
     tools:context="eu.faircode.email.ActivityMain">
 
@@ -26,8 +26,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:drawableEnd="@drawable/twotone_cancel_24"
-            android:drawablePadding="6dp"
             android:text="@android:string/cancel"
             app:layout_constraintEnd_toStartOf="@+id/btnOk"
             app:layout_constraintStart_toStartOf="parent"
@@ -35,11 +33,12 @@
 
         <Button
             android:id="@+id/btnOk"
+            android:backgroundTint="?attr/colorFabBackground"
+            android:textColor="?attr/colorFabForeground"
+            android:minWidth="128dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:drawableEnd="@drawable/twotone_check_24"
-            android:drawablePadding="6dp"
             android:text="@string/title_agree"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/btnCancel"

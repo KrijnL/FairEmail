@@ -518,6 +518,25 @@ public class ApplicationEx extends Application
 
         SharedPreferences.Editor editor = prefs.edit();
 
+        // Set the initial inbox layout once. Keep user changes on subsequent launches.
+        if (!prefs.contains("version"))
+            editor.putBoolean("preview", true)
+                    .putString("theme", "blue_orange_dark")
+                    .putBoolean("beige", false)
+                    .putBoolean("reformatted_hint", false)
+                    .putBoolean("app_support", true)
+                    .putBoolean("message_swipe", true)
+                    .putBoolean("message_select", true)
+                    .putInt("account_color", 0)
+                    .putInt("saturation", 48)
+                    .putInt("brightness", 74)
+                    .putBoolean("preview_italic", false)
+                    .putBoolean("subject_italic", false)
+                    .putBoolean("align_header", true)
+                    .putBoolean("date", false)
+                    .putString("sender_ellipsize", "end")
+                    .putInt("line_spacing", 120);
+
         if (version < BuildConfig.VERSION_CODE)
             editor.remove("crash_report_count");
 

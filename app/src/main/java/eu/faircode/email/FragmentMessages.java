@@ -2119,7 +2119,7 @@ public class FragmentMessages extends FragmentBase
         ibUp.setVisibility(View.GONE);
         tvDebug.setText(null);
         tvDebug.setVisibility(
-                BuildConfig.DEBUG && viewType != AdapterMessage.ViewType.THREAD
+                BuildConfig.DEBUG && prefs.getBoolean("debug", false) && viewType != AdapterMessage.ViewType.THREAD
                         ? View.VISIBLE : View.GONE);
         ibSeen.setVisibility(View.GONE);
         ibUnflagged.setVisibility(View.GONE);
@@ -6076,7 +6076,7 @@ public class FragmentMessages extends FragmentBase
             boolean pro = ActivityBilling.isPro(getContext());
             long banner_hidden = prefs.getLong("banner_hidden", 0);
             grpSupport.setVisibility(
-                    !pro && banner_hidden == 0 && viewType == AdapterMessage.ViewType.UNIFIED
+                    !BuildConfig.DEBUG && !pro && banner_hidden == 0 && viewType == AdapterMessage.ViewType.UNIFIED
                             ? View.VISIBLE : View.GONE);
         }
     }
@@ -8109,7 +8109,7 @@ public class FragmentMessages extends FragmentBase
 
         tvNoEmailHint.setVisibility(none && (filtered || search) ? View.VISIBLE : View.GONE);
 
-        if (BuildConfig.DEBUG)
+        if (tvDebug.getVisibility() == View.VISIBLE)
             updateDebugInfo();
 
         Log.i("List state who=" + Helper.getWho(this) + "" +

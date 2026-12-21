@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:fadeScrollbars="false"
     android:paddingStart="6dp"
-    android:paddingTop="12dp"
+    android:paddingTop="16dp"
     android:paddingEnd="6dp"
     android:paddingBottom="0dp"
     android:scrollbarStyle="outsideOverlay"
@@ -24,7 +24,7 @@
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="3dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -33,12 +33,15 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
+                android:paddingHorizontal="14dp"
                 android:paddingTop="12dp"
                 android:tag="nosuggest">
 
                 <TextView
                     android:id="@+id/tvWelcome"
+                    android:fontFamily="sans-serif-medium"
+                    android:textSize="26sp"
+                    android:letterSpacing="-0.025"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/title_welcome"
@@ -202,7 +205,7 @@
             android:layout_marginHorizontal="3dp"
             android:layout_marginTop="24dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -211,7 +214,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
+                android:paddingHorizontal="14dp"
                 android:paddingVertical="12dp"
                 android:tag="nosuggest">
 
@@ -383,7 +386,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="3dp"
                     app:cardBackgroundColor="@color/background_warning"
-                    app:cardCornerRadius="6dp"
+                    app:cardCornerRadius="16dp"
                     app:cardElevation="0dp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -392,7 +395,7 @@
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:paddingHorizontal="6dp"
+                        android:paddingHorizontal="14dp"
                         android:paddingVertical="6dp">
 
                         <androidx.constraintlayout.widget.Guideline
@@ -617,7 +620,7 @@
             android:layout_marginHorizontal="3dp"
             android:layout_marginTop="24dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -626,7 +629,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
+                android:paddingHorizontal="14dp"
                 android:paddingVertical="12dp"
                 android:tag="nosuggest">
 
@@ -778,7 +781,7 @@
             android:layout_marginHorizontal="3dp"
             android:layout_marginTop="24dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -787,7 +790,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
+                android:paddingHorizontal="14dp"
                 android:paddingVertical="12dp"
                 android:tag="nosuggest">
 
@@ -1063,7 +1066,7 @@
             android:layout_marginHorizontal="3dp"
             android:layout_marginTop="24dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="16dp"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -1072,7 +1075,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
+                android:paddingHorizontal="14dp"
                 android:paddingTop="12dp">
 
                 <TextView

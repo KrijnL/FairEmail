@@ -184,19 +184,23 @@
     <!-- Light -->
 
     <style name="AppThemeBlueOrangeLight" parent="AppThemeBaseLight">
-        <item name="colorPrimary">@color/lightBluePrimary</item>
-        <item name="colorPrimaryDark">@color/lightBluePrimaryDark</item>
-        <item name="colorAccent">@color/lightAmberAccent</item>
+        <item name="colorPrimary">@color/tideLightPrimary</item>
+        <item name="colorPrimaryDark">@color/tideLightPrimaryDark</item>
+        <item name="colorAccent">@color/tideLightAccent</item>
 
-        <item name="colorUnreadHighlight">@color/lightAmberAccentDark</item>
+        <item name="colorUnreadHighlight">@color/tideLightAccent</item>
 
-        <item name="colorFabBackground">@color/lightAmberAccent</item>
+        <item name="colorFabBackground">@color/tideLightFabBackground</item>
 
         <item name="colorInfoForeground">@color/white</item>
-        <item name="colorInfoBackground">@color/lightBluePrimary</item>
+        <item name="colorInfoBackground">@color/tideLightPrimary</item>
 
         <item name="android:textColorLink">@color/lightAmberAccentDark</item>
         <item name="android:textColorLinkInverse">@color/lightAmberAccentDark</item>
+        <item name="colorCardBackground">@color/tideLightCardBackground</item>
+        <item name="colorDrawerBackground">@color/tideLightDrawerBackground</item>
+        <item name="colorUnread">@color/tideLightUnread</item>
+        <item name="colorRead">@color/tideLightRead</item>
     </style>
 
     <style name="AppThemeOrangeBlueLight" parent="AppThemeBaseLight">
@@ -287,16 +291,24 @@
     <!-- Dark -->
 
     <style name="AppThemeBlueOrangeDark" parent="AppThemeBaseDark">
-        <item name="colorPrimary">@color/darkBluePrimary</item>
-        <item name="colorPrimaryDark">@color/darkBluePrimaryDark</item>
-        <item name="colorAccent">@color/darkAmberAccent</item>
+        <item name="android:windowBackground">@color/tideCanvas</item>
+        <item name="android:colorBackground">@color/tideCanvas</item>
+        <item name="colorActionBackground">@color/tideDarkCardBackground</item>
+        <item name="colorPrimary">@color/tideDarkPrimary</item>
+        <item name="colorPrimaryDark">@color/tideDarkPrimaryDark</item>
+        <item name="colorAccent">@color/tideDarkAccent</item>
 
-        <item name="colorUnreadHighlight">@color/darkAmberAccent</item>
+        <item name="colorUnreadHighlight">@color/tideDarkUnreadHighlight</item>
 
-        <item name="colorFabBackground">@color/darkAmberAccent</item>
+        <item name="colorFabBackground">@color/tideDarkAccent</item>
+        <item name="colorFabForeground">@color/tideCanvas</item>
 
         <item name="colorInfoForeground">@color/white</item>
-        <item name="colorInfoBackground">@color/darkBluePrimary</item>
+        <item name="colorInfoBackground">@color/tideDarkPrimary</item>
+        <item name="colorCardBackground">@color/tideDarkCardBackground</item>
+        <item name="colorDrawerBackground">@color/tideDarkDrawerBackground</item>
+        <item name="colorUnread">@color/tideDarkUnread</item>
+        <item name="colorRead">@color/tideDarkRead</item>
     </style>
 
     <style name="AppThemeOrangeBlueDark" parent="AppThemeBaseDark">

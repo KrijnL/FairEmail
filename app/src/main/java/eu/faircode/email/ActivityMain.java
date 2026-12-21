@@ -454,12 +454,6 @@ public class ActivityMain extends ActivityBase implements FragmentManager.OnBack
             SharedPreferences.Editor editor = prefs.edit();
             Configuration config = getResources().getConfiguration();
 
-            // Default enable compact mode for smaller screens
-            if (!config.isLayoutSizeAtLeast(Configuration.SCREENLAYOUT_SIZE_LARGE)) {
-                editor.putBoolean("compact", true);
-                //editor.putBoolean("compact_folders", true);
-            }
-
             // Default disable landscape columns for small screens
             // Disable last sync time / nav menu for small screens
             if (!config.isLayoutSizeAtLeast(Configuration.SCREENLAYOUT_SIZE_NORMAL)) {
@@ -474,10 +468,7 @@ public class ActivityMain extends ActivityBase implements FragmentManager.OnBack
 
             editor.apply();
 
-            if (Helper.isNight(this))
-                setTheme(R.style.AppThemeBlueOrangeDark);
-            else
-                setTheme(R.style.AppThemeBlueOrangeLight);
+            setTheme(FragmentDialogTheme.getTheme(this));
 
             super.onCreate(savedInstanceState);
             setContentView(R.layout.activity_main);

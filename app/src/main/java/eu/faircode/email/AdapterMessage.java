@@ -2035,7 +2035,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             Typeface typeface = (message.unseen > 0 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
             tvFrom.setTypeface(typeface);
             tvSize.setTypeface(typeface);
-            tvTime.setTypeface(typeface);
+            tvTime.setTypeface(Typeface.DEFAULT);
             if (subject_italic)
                 if (message.unseen > 0)
                     tvSubject.setTypeface(null, Typeface.BOLD_ITALIC);
@@ -2050,7 +2050,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 tvFrom.setTag(colorUnseen);
                 tvFrom.setTextColor(colorUnseen);
                 tvSize.setTextColor(colorUnseen);
-                tvTime.setTextColor(colorUnseen);
+                tvTime.setTextColor(message.unseen > 0 ? colorUnseen : textColorSecondary);
             }
         }
 

@@ -25,7 +25,7 @@
     <View
         android:id="@+id/paddingTop"
         android:layout_width="match_parent"
-        android:layout_height="3dp"
+        android:layout_height="7dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -54,15 +54,15 @@
 
     <ImageButton
         android:id="@+id/ibAvatar"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
         android:background="?android:attr/selectableItemBackgroundBorderless"
         android:contentDescription="@null"
         android:paddingStart="6dp"
         android:paddingEnd="6dp"
         android:scaleType="centerCrop"
         app:layout_constraintBottom_toBottomOf="@+id/tvFolder"
-        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintVertical_bias="0"
         app:layout_constraintStart_toEndOf="@id/paddingStart"
         app:layout_constraintTop_toBottomOf="@id/paddingTop"
         app:srcCompat="@drawable/twotone_person_24" />
@@ -157,6 +157,7 @@
 
     <TextView
         android:id="@+id/tvFrom"
+        android:letterSpacing="-0.015"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="6dp"
@@ -185,6 +186,7 @@
 
     <TextView
         android:id="@+id/tvTime"
+        android:textSize="12sp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="6dp"
@@ -201,7 +203,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="6dp"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="1dp"
         android:layout_marginEnd="6dp"
         android:gravity="center_vertical"
         android:maxLength="255"
@@ -324,10 +326,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="6dp"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="1dp"
         android:layout_marginEnd="6dp"
         android:gravity="start|center_vertical"
-        android:minHeight="21dp"
+        android:minHeight="18dp"
+        android:textSize="12sp"
         android:text="folder"
         android:textAppearance="@style/TextAppearance.AppCompat.Small"
         app:layout_constrainedWidth="true"
@@ -390,10 +393,11 @@
 
     <TextView
         android:id="@+id/tvPreview"
+        android:lineSpacingExtra="2dp"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="6dp"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="3dp"
         android:layout_marginEnd="6dp"
         android:ellipsize="end"
         android:text="Preview"
@@ -458,7 +462,7 @@
     <View
         android:id="@+id/paddingBottom"
         android:layout_width="match_parent"
-        android:layout_height="3dp"
+        android:layout_height="7dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvError" />

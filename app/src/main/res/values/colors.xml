@@ -37,7 +37,7 @@
     <color name="lightColorDrawerBackground">#eee</color>
 
     <color name="lightColorCardBackground">#fff</color>
-    <color name="lightColorBackground_cards">#eee</color>
+    <color name="lightColorBackground_cards">#F1F5F7</color>
     <!-- Cosmic Latte -->
     <color name="lightColorBackground_cards_beige">#fff8e7</color>
 
@@ -170,4 +170,22 @@
     <color name="solarizedGreen">#859900</color>
 
     <color name="google_blue">#4285F4</color>
+    <color name="tide_icon_background">#12394A</color>
+    <color name="tideLightPrimary">#203B51</color>
+    <color name="tideLightPrimaryDark">#172E42</color>
+    <color name="tideLightAccent">#006F68</color>
+    <color name="tideLightFabBackground">#007A70</color>
+    <color name="tideLightCardBackground">#FFFFFF</color>
+    <color name="tideLightDrawerBackground">#F1F5F7</color>
+    <color name="tideLightUnread">#182D40</color>
+    <color name="tideLightRead">#34495B</color>
+    <color name="tideCanvas">#0C1118</color>
+    <color name="tideDarkPrimary">#111923</color>
+    <color name="tideDarkPrimaryDark">#0C1118</color>
+    <color name="tideDarkAccent">#6DE1CA</color>
+    <color name="tideDarkUnreadHighlight">#78E0D1</color>
+    <color name="tideDarkCardBackground">#18222E</color>
+    <color name="tideDarkDrawerBackground">#111D29</color>
+    <color name="tideDarkUnread">#F2F7FC</color>
+    <color name="tideDarkRead">#DEE6F0</color>
 </resources>
