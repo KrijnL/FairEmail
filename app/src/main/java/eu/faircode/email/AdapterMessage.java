@@ -1641,10 +1641,20 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             ivForwarded.setVisibility(message.isForwarded() ? View.VISIBLE : View.GONE);
             ivAttachments.setVisibility(message.totalAttachments > 0 ? View.VISIBLE : View.GONE);
 
+            CharSequence source = (viewType == ViewType.UNIFIED && !TextUtils.isEmpty(message.accountName)
+                    ? TidePill.of(message, inbox ? null : message.getFolderName(context),
+                    ColorUtils.calculateLuminance(colorCardBackground) < 0.5,
+                    context.getResources().getDisplayMetrics().density)
+                    : null);
+            // The label names the folder, so its icon is only needed to flag drafts
+            if (source != null && message.drafts == 0 && !outgoing)
+                ivType.setVisibility(View.GONE);
             if (viewType == ViewType.FOLDER)
                 tvFolder.setText(outbox ? message.identityEmail : message.accountName);
             else if (viewType == ViewType.THREAD || viewType == ViewType.SEARCH)
                 tvFolder.setText(message.getFolderName(context));
+            else if (source != null)
+                tvFolder.setText(source);
             else {
                 SpannableStringBuilder ssb = new SpannableStringBuilderEx();
                 ssb.append(message.accountName);
@@ -1705,9 +1715,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     StyleHelper.getTypeface(display_font, context),
                     preview_italic ? Typeface.ITALIC : Typeface.NORMAL);
             // Keep the metadata row when any of its status icons need space.
-            boolean inlineAccount = !compact && inbox && viewType == ViewType.UNIFIED &&
+            boolean inlineAccount = !compact && source != null &&
                     preview && !TextUtils.isEmpty(message.preview) &&
-                    !TextUtils.isEmpty(message.accountName) &&
                     ivType.getVisibility() == View.GONE && ivFound.getVisibility() == View.GONE &&
                     ivClassified.getVisibility() == View.GONE && ibSnoozed.getVisibility() == View.GONE &&
                     ivAnswered.getVisibility() == View.GONE && ivForwarded.getVisibility() == View.GONE &&
@@ -1715,11 +1724,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             if (inlineAccount)
                 tvFolder.setVisibility(View.GONE);
             if (inlineAccount) {
-                SpannableStringBuilder snippet = new SpannableStringBuilder(message.accountName);
-                snippet.setSpan(new ForegroundColorSpan(message.accountColor == null
-                        ? ColorUtils.blendARGB(textColor, colorAccent, 0.4f) : message.accountColor),
-                        0, snippet.length(), 0);
-                tvPreview.setText(snippet.append("  ·  ").append(message.preview));
+                tvPreview.setText(new SpannableStringBuilder(source).append("  ").append(message.preview));
             } else
                 tvPreview.setText(message.preview);
             tvPreview.setVisibility(preview && !TextUtils.isEmpty(message.preview) ? View.VISIBLE : View.GONE);
