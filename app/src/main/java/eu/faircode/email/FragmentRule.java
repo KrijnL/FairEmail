@@ -438,7 +438,7 @@ public class FragmentRule extends FragmentBase {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
         boolean pro = prefs.getBoolean("pro", false);
 
-        tvPro.setVisibility(pro && !BuildConfig.DEBUG ? View.GONE : View.VISIBLE);
+        tvPro.setVisibility(ActivityBilling.isPro(getContext()) ? View.GONE : View.VISIBLE);
 
         adapterGroup = new ArrayAdapter<>(getContext(), R.layout.spinner_item1_dropdown, android.R.id.text1);
         etGroup.setThreshold(1);
