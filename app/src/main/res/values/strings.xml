@@ -1,12 +1,12 @@
 <resources>
-    <string name="app_name" translatable="false">Tide</string>
+    <string name="app_name" translatable="false">Operator</string>
     <string name="app_copyright" translatable="false">Copyright &#x24B8; 2018–2026 by M. Bokhorst</string>
     <string name="app_search">FairEmail search</string>
     <string name="app_send_self">Send to self</string>
     <string name="app_answer" translatable="false">FairEmail template</string>
     <string name="app_changelog">Changelog</string>
-    <string name="app_welcome">Tide is an independent fork of FairEmail, an open source email app built for privacy.</string>
-    <string name="app_limitations">By default, Tide removes unsafe content from messages and asks before opening links. You can change both settings.</string>
+    <string name="app_welcome">Operator is an independent fork of FairEmail, an open source email app built for privacy.</string>
+    <string name="app_limitations">By default, Operator removes unsafe content from messages and asks before opening links. You can change both settings.</string>
     <string name="app_eula" translatable="false">THIS SOFTWARE IS PROVIDED BY THE AUTHOR \'\'AS IS\'\' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</string>
     <string name="app_unsupported">Bugs in the Android version of this particular device cause crashes</string>
     <string name="app_data_loss">All data may be lost</string>
@@ -3068,12 +3068,12 @@
     <string name="fingerprint_amazon" translatable="false">200D0AA43A8ADBC7BB8237023C1553F4753CA7D2</string>
     <string name="public_key" translatable="false">MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtFbxEbzL8u5accPGgBw/XdyiSS5BBE6ZQ9ELpKyJ/OQN+kdYniCAOw3lsQ/GuJScy4Y2HobqbBgLL8GLHG+Yu2EHC9dLjA3v2Mc25vvnfn86BsrpQvz1poN2n+roTBdq09FWbtebJ8m0hDBVmtfRi7RhTKIL4No3kodLhksdnucKjcFheubebWKgpmvbmw7NwuELhaZmyhw8WTtnQ4rZPMhjY1JJZgzwNExXgD7zzg4pJPkuQlfkuRkkvBpHpi3C7VDnYjrBlLHngI4wv3wxQBVwJqlvAT9PmX8dOVnTsWWdJdLQBZVWphuqVY54kjBIovN+o8w03WjsV9QiOQq+XwIDAQAB</string>
     <string name="tide_migadu" translatable="false">Migadu</string>
-    <string name="tide_migadu_hint">Enter your full mailbox address, including your own domain, and your Migadu mailbox password. Tide connects directly to Migadu over TLS.</string>
+    <string name="tide_migadu_hint">Enter your full mailbox address, including your own domain, and your Migadu mailbox password. Operator connects directly to Migadu over TLS.</string>
     <string name="tide_wildcard">Reply from the address that received the message</string>
     <string name="tide_wildcard_hint">Only enable this for a domain you control. Configure catch-all delivery and Wildcard Sending in Migadu first. Check From before sending a reply.</string>
     <string name="tide_migadu_link">Wildcard Sending guide</string>
     <string name="tide_update_manual">This mailbox has custom server settings. Update it in Settings → Accounts or turn off updating existing accounts.</string>
-    <string name="tide_google_hint">Choose a Google account on this device. Android handles sign-in and asks for Gmail access. You need Google Play services and an account permitted to use Tide.</string>
+    <string name="tide_google_hint">Choose a Google account on this device. Android handles sign-in and asks for Gmail access. You need Google Play services and an account permitted to use Operator.</string>
     <string name="tide_google_unavailable">Google sign-in requires the Google account service. Add your Google account in Android Settings on a device with Google Play services.</string>
     <string name="tide_unread_count">%1$s unread</string>
     <string name="tide_all_inboxes">All inboxes</string>
