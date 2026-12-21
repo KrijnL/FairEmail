@@ -304,7 +304,7 @@ public class FragmentSetup extends FragmentBase implements SharedPreferences.OnS
         ibWelcome.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                boolean setup_welcome = !prefs.getBoolean("setup_welcome", true);
+                boolean setup_welcome = !prefs.getBoolean("setup_welcome", false);
                 prefs.edit().putBoolean("setup_welcome", setup_welcome).apply();
                 updateWelcome();
             }
@@ -1059,7 +1059,7 @@ public class FragmentSetup extends FragmentBase implements SharedPreferences.OnS
 
     private void updateWelcome() {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
-        boolean setup_welcome = prefs.getBoolean("setup_welcome", true);
+        boolean setup_welcome = prefs.getBoolean("setup_welcome", false);
         ibWelcome.setImageLevel(setup_welcome ? 0 /* less */ : 1 /* more */);
         grpWelcome.setVisibility(setup_welcome ? View.VISIBLE : View.GONE);
     }

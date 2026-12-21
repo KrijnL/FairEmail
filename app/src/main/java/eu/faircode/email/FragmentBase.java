@@ -516,6 +516,9 @@ public class FragmentBase extends Fragment {
     }
 
     private void updateSubtitle() {
+        // Settings pages leave the action bar to their host, which shows the section name
+        if (getParentFragment() instanceof FragmentOptions)
+            return;
         AppCompatActivity activity = (AppCompatActivity) getActivity();
         if (activity != null && !isPane()) {
             ActionBar actionbar = activity.getSupportActionBar();

@@ -18,6 +18,23 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:tabInlineLabel="true"
+            android:visibility="gone"
             app:tabMode="scrollable" />
     </androidx.viewpager.widget.ViewPager>
+
+    <ScrollView
+        android:id="@+id/tideHome"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="?android:attr/colorBackground"
+        android:clickable="true">
+
+        <LinearLayout
+            android:id="@+id/tideHomeList"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="16dp"
+            android:paddingBottom="32dp" />
+    </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

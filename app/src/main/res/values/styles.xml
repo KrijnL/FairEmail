@@ -754,4 +754,9 @@
     <style name="TideSpinner" parent="Widget.AppCompat.Spinner">
         <item name="android:popupBackground">@drawable/tide_popup</item>
     </style>
+    <style name="TideCaption" parent="TextAppearance.AppCompat.Medium">
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
 </resources>

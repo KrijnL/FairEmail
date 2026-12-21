@@ -27,7 +27,6 @@
             android:text="@string/title_advanced_default"
             android:textAppearance="@style/TextAppearance.AppCompat.Small"
             android:textColor="?android:attr/textColorPrimary"
-            android:textStyle="italic"
             app:layout_constraintEnd_toStartOf="@+id/ibHelp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -49,10 +48,10 @@
             android:id="@+id/cardFile"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="3dp"
+            android:layout_marginHorizontal="10dp"
             android:layout_marginTop="24dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="14dp"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -61,16 +60,16 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
+                android:paddingHorizontal="14dp"
                 android:paddingVertical="12dp">
 
                 <TextView
                     android:id="@+id/tvFile"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
+                    android:gravity="start"
                     android:text="@string/title_advanced_caption_file"
-                    android:textAppearance="@style/TextAppearance.AppCompat.Large"
+                    android:textAppearance="@style/TideCaption"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -82,7 +81,6 @@
                     android:layout_marginTop="12dp"
                     android:text="@string/title_setup_export_do"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvFile" />
@@ -94,7 +92,6 @@
                     android:layout_marginTop="12dp"
                     android:text="@string/title_setup_export_remark"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvExportHint" />
@@ -142,7 +139,6 @@
                     android:text="@string/title_setup_scroll"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
                     android:textColor="?attr/colorWarning"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/btnImport" />
@@ -167,10 +163,10 @@
             android:id="@+id/cardCloud"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="3dp"
+            android:layout_marginHorizontal="10dp"
             android:layout_marginTop="24dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="14dp"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -179,16 +175,16 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
+                android:paddingHorizontal="14dp"
                 android:paddingVertical="12dp">
 
                 <TextView
                     android:id="@+id/tvCloud"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
+                    android:gravity="start"
                     android:text="@string/title_advanced_caption_cloud"
-                    android:textAppearance="@style/TextAppearance.AppCompat.Large"
+                    android:textAppearance="@style/TideCaption"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -211,7 +207,6 @@
                     android:layout_marginTop="12dp"
                     android:text="@string/title_advanced_cloud_info"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/ibCloudInfo" />
@@ -223,7 +218,6 @@
                     android:layout_marginTop="12dp"
                     android:text="@string/title_advanced_cloud_security"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvCloudInfo" />
@@ -308,7 +302,6 @@
                     android:layout_marginTop="6dp"
                     android:text="@string/title_advanced_cloud_password_remark"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tilPassword" />
@@ -333,7 +326,6 @@
                     android:layout_marginTop="12dp"
                     android:text="@string/title_advanced_cloud_register"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/btnLogin" />
@@ -356,7 +348,6 @@
                     android:layout_marginTop="12dp"
                     android:text="@string/title_advanced_cloud_activate_remark"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/tvLogin" />
@@ -386,7 +377,6 @@
                     android:layout_marginTop="12dp"
                     android:text="@string/title_advanced_cloud_account_remark"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/btnActivate" />

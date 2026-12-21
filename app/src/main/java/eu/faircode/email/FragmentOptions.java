@@ -40,7 +40,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.TextView;
+
+import androidx.activity.OnBackPressedCallback;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -124,6 +127,60 @@ public class FragmentOptions extends FragmentBase {
             R.drawable.twotone_save_alt_24
     };
 
+    // Settings home: pages grouped by how often they are needed
+    private static final int[][] TIDE_GROUPS = {{0}, {4, 5, 8}, {1, 2, 3}, {6, 7}, {9, 10, 11}};
+    private static final int[] TIDE_GROUP_TITLES = {0, R.string.tide_settings_general, R.string.tide_settings_mail,
+            R.string.tide_settings_privacy, R.string.tide_settings_advanced};
+    private static final int[] TIDE_ICONS = {
+            R.drawable.tide_account, R.drawable.tide_sync, R.drawable.tide_send, R.drawable.tide_dns,
+            R.drawable.tide_format_size, R.drawable.tide_settings, R.drawable.tide_hide, R.drawable.tide_lock,
+            R.drawable.tide_bell, R.drawable.tide_link, R.drawable.tide_pending, R.drawable.tide_save_alt
+    };
+
+    private View tideHome;
+    private final OnBackPressedCallback tideBack = new OnBackPressedCallback(false) {
+        @Override
+        public void handleOnBackPressed() {
+            showHome(true);
+        }
+    };
+
+    private void showHome(boolean show) {
+        tideHome.setVisibility(show ? View.VISIBLE : View.GONE);
+        tideBack.setEnabled(!show);
+        setSubtitle(show ? R.string.title_setup : title(pager.getCurrentItem()));
+    }
+
+    private void open(int page) {
+        pager.setCurrentItem(page, false);
+        showHome(false);
+    }
+
+    private static int title(int page) {
+        return (page == 0 ? R.string.tide_settings_setup : PAGE_TITLES[page]);
+    }
+
+    private void buildHome(LayoutInflater inflater, ViewGroup list) {
+        String[] hints = getResources().getStringArray(R.array.tide_settings_hints);
+        for (int g = 0; g < TIDE_GROUPS.length; g++) {
+            if (TIDE_GROUP_TITLES[g] != 0) {
+                TextView header = (TextView) inflater.inflate(R.layout.item_tide_setting_header, list, false);
+                header.setText(TIDE_GROUP_TITLES[g]);
+                list.addView(header);
+            }
+            ViewGroup group = (ViewGroup) inflater.inflate(R.layout.item_tide_setting_group, list, false);
+            for (int page : TIDE_GROUPS[g]) {
+                View row = inflater.inflate(R.layout.item_tide_setting, group, false);
+                ((ImageView) row.findViewById(R.id.ivIcon)).setImageResource(TIDE_ICONS[page]);
+                ((TextView) row.findViewById(R.id.tvTitle)).setText(title(page));
+                ((TextView) row.findViewById(R.id.tvHint)).setText(hints[page]);
+                row.setOnClickListener(v -> open(page));
+                group.addView(row);
+            }
+            list.addView(group);
+        }
+    }
+
     static final List<String> TAB_LABELS = Collections.unmodifiableList(Arrays.asList(
             "main",
             "sync",
@@ -186,6 +243,7 @@ public class FragmentOptions extends FragmentBase {
     @Override
     public void onSaveInstanceState(Bundle outState) {
         outState.putString("fair:searching", searching);
+        outState.putBoolean("fair:home", tideHome == null || tideHome.getVisibility() == View.VISIBLE);
         super.onSaveInstanceState(outState);
     }
 
@@ -208,6 +266,10 @@ public class FragmentOptions extends FragmentBase {
         pager = view.findViewById(R.id.pager);
         adapter = new PagerAdapter(getChildFragmentManager());
         pager.setAdapter(adapter);
+        tideHome = view.findViewById(R.id.tideHome);
+        buildHome(inflater, view.findViewById(R.id.tideHomeList));
+        requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), tideBack);
+        showHome(savedInstanceState == null || savedInstanceState.getBoolean("fair:home", true));
 
         pager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
             @Override
@@ -217,11 +279,13 @@ public class FragmentOptions extends FragmentBase {
 
             @Override
             public void onPageSelected(int position) {
+                if (tideHome.getVisibility() != View.VISIBLE)
+                    setSubtitle(title(position));
                 if (position > 0 && position < PAGE_TITLES.length &&
                         PAGE_TITLES[position] != R.string.title_advanced_section_backup) {
                     final Context context = getContext();
                     SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
-                    boolean setup_advanced = prefs.getBoolean("setup_advanced", false);
+                    boolean setup_advanced = prefs.getBoolean("setup_advanced", true);
                     if (!setup_advanced) {
                         View dview = LayoutInflater.from(context).inflate(R.layout.dialog_advanced, null);
                         new AlertDialog.Builder(context)
@@ -255,7 +319,7 @@ public class FragmentOptions extends FragmentBase {
             @Override
             public void onFragmentResult(@NonNull String requestKey, @NonNull Bundle result) {
                 int page = result.getInt("page");
-                pager.setCurrentItem(page);
+                open(page);
             }
         });
 
@@ -294,7 +358,7 @@ public class FragmentOptions extends FragmentBase {
             if (!TextUtils.isEmpty(tab)) {
                 int index = TAB_LABELS.indexOf(tab);
                 if (index >= 0)
-                    pager.setCurrentItem(index);
+                    open(index);
                 getActivity().getIntent().removeExtra("tab");
             }
         }
@@ -550,7 +614,7 @@ public class FragmentOptions extends FragmentBase {
     private void selectOptionSuggestion(int tab, int resid, MenuItem menuSearch) {
         if (pager == null || adapter == null || !isAdded())
             return;
-        pager.setCurrentItem(tab);
+        open(tab);
         FragmentBase fragment = (FragmentBase) adapter.instantiateItem(pager, tab);
         if (fragment instanceof FragmentSetup)
             ((FragmentSetup) fragment).prepareSearch();

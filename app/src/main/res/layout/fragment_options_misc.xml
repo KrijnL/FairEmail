@@ -27,7 +27,6 @@
             android:text="@string/title_advanced_default"
             android:textAppearance="@style/TextAppearance.AppCompat.Small"
             android:textColor="?android:attr/textColorPrimary"
-            android:textStyle="italic"
             app:layout_constraintEnd_toStartOf="@+id/ibHelp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -49,10 +48,10 @@
             android:id="@+id/cardGeneral"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="3dp"
+            android:layout_marginHorizontal="10dp"
             android:layout_marginTop="24dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="14dp"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -61,16 +60,16 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
+                android:paddingHorizontal="14dp"
                 android:paddingVertical="12dp">
 
                 <TextView
                     android:id="@+id/tvCaptionGeneral"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
+                    android:gravity="start"
                     android:text="@string/title_advanced_caption_general"
-                    android:textAppearance="@style/TextAppearance.AppCompat.Large"
+                    android:textAppearance="@style/TideCaption"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
@@ -151,7 +150,6 @@
                     android:layout_marginEnd="48dp"
                     android:text="@string/title_advanced_english_hint"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/swShortcuts" />
@@ -210,7 +208,6 @@
                     android:layout_marginEnd="48dp"
                     android:text="@string/title_advanced_fts_hint"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/swFts" />
@@ -235,7 +232,6 @@
                     android:layout_marginEnd="48dp"
                     android:text="@string/title_advanced_fts_indexed"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/ibFts" />
@@ -270,7 +266,6 @@
                     android:text="@string/title_advanced_sync_delay_hint"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
                     android:textColor="?attr/colorWarning"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/swClassification" />
@@ -397,7 +392,6 @@
                     android:layout_marginEnd="48dp"
                     android:text="@string/title_advanced_english_hint"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/spLanguage" />
@@ -597,7 +591,6 @@
                     android:layout_marginEnd="48dp"
                     android:text="@string/title_advanced_cleanup_attachments_hint"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/swCleanupAttachments" />
@@ -621,7 +614,6 @@
                     android:layout_marginEnd="48dp"
                     android:text="@string/title_advanced_cleanup_hint"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/btnCleanup" />
@@ -668,7 +660,6 @@
                     android:layout_marginEnd="48dp"
                     android:text="@string/title_advanced_google_backup_remark"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/swGoogleBackup" />
@@ -712,10 +703,10 @@
             android:id="@+id/cardAdvanced"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="3dp"
+            android:layout_marginHorizontal="10dp"
             android:layout_marginTop="24dp"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="14dp"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -724,7 +715,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
+                android:paddingHorizontal="14dp"
                 android:paddingVertical="12dp">
 
                 <TextView
@@ -733,9 +724,9 @@
                     android:layout_height="wrap_content"
                     android:drawableStart="@drawable/twotone_warning_24"
                     android:drawablePadding="6dp"
-                    android:gravity="center"
+                    android:gravity="start"
                     android:text="@string/title_setup_advanced"
-                    android:textAppearance="@style/TextAppearance.AppCompat.Large"
+                    android:textAppearance="@style/TideCaption"
                     android:textColor="?attr/colorWarning"
                     android:textStyle="bold"
                     app:drawableTint="?attr/colorWarning"
@@ -831,7 +822,6 @@
                     android:text="@string/title_advanced_protocol_hint"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
                     android:textColor="?attr/colorWarning"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/swProtocol" />
@@ -873,7 +863,6 @@
                     android:text="@string/title_advanced_debug_hint"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
                     android:textColor="?attr/colorWarning"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/swDebug" />
@@ -963,11 +952,11 @@
             android:id="@+id/cardDebug"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="3dp"
+            android:layout_marginHorizontal="10dp"
             android:layout_marginTop="24dp"
             android:tag="nosuggest"
             app:cardBackgroundColor="?attr/colorCardBackground"
-            app:cardCornerRadius="6dp"
+            app:cardCornerRadius="14dp"
             app:cardElevation="0dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -976,7 +965,7 @@
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingHorizontal="6dp"
+                android:paddingHorizontal="14dp"
                 android:paddingVertical="12dp">
 
                 <TextView
@@ -986,9 +975,9 @@
                     android:drawableStart="@drawable/twotone_warning_24"
                     android:drawableEnd="@drawable/twotone_warning_24"
                     android:drawablePadding="6dp"
-                    android:gravity="center"
+                    android:gravity="start"
                     android:text="@string/title_advanced_caption_debug"
-                    android:textAppearance="@style/TextAppearance.AppCompat.Large"
+                    android:textAppearance="@style/TideCaption"
                     android:textStyle="bold"
                     app:drawableTint="?attr/colorWarning"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -1212,7 +1201,6 @@
                     android:layout_marginEnd="48dp"
                     android:text="@string/title_advanced_english_hint"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/ibSqliteCache" />
@@ -1698,7 +1686,6 @@
                     android:text="@string/title_advanced_logarithmic_backoff_hint"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
                     android:textColor="?attr/colorWarning"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/swLogarithmicBackoff" />
@@ -1756,7 +1743,6 @@
                     android:text="@string/title_advanced_sync_delay_hint"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
                     android:textColor="?attr/colorWarning"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/swNativeDkim" />
@@ -1917,7 +1903,6 @@
                     android:layout_marginEnd="48dp"
                     android:text="@string/title_advanced_favicon_uri_hint"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/etFaviconUri" />
@@ -2406,7 +2391,6 @@
                     android:layout_marginEnd="48dp"
                     android:text="@string/title_advanced_keywords_hint"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                    android:textStyle="italic"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/etKeywords" />

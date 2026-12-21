@@ -3080,6 +3080,25 @@
     <string name="tide_restore_folder">Always show folder</string>
     <string name="tide_all">All</string>
     <string name="tide_alias">Alias</string>
+    <string name="tide_settings_setup">Accounts and setup</string>
+    <string name="tide_settings_general">General</string>
+    <string name="tide_settings_mail">Mail</string>
+    <string name="tide_settings_privacy">Privacy and security</string>
+    <string name="tide_settings_advanced">Advanced</string>
+    <string-array name="tide_settings_hints">
+        <item>Add accounts, permissions, background sync</item>
+        <item>Sync schedule, folders, what to download</item>
+        <item>Replies, signatures, send delay</item>
+        <item>Metered networks, roaming, timeouts</item>
+        <item>Theme, message list, fonts</item>
+        <item>Swipes, threading, what happens after actions</item>
+        <item>Images, tracking, link confirmation</item>
+        <item>PGP and S/MIME keys</item>
+        <item>Alerts, actions, sounds</item>
+        <item>Translation, AI, external services</item>
+        <item>Languages, storage, debugging</item>
+        <item>Export, import, cloud backup</item>
+    </string-array>
     <string name="tide_alias_pick">Choose alias</string>
     <string name="tide_alias_primary">Primary: %1$s</string>
     <string name="tide_alias_random">New random alias</string>

@@ -2556,7 +2556,7 @@ public class Helper {
     }
 
     static void linkPro(final TextView tv) {
-        if (ActivityBilling.isPro(tv.getContext()) && !BuildConfig.DEBUG)
+        if (ActivityBilling.isPro(tv.getContext()))
             hide(tv);
         else {
             tv.getPaint().setUnderlineText(true);
