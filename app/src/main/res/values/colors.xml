@@ -179,13 +179,16 @@
     <color name="tideLightDrawerBackground">#F1F5F7</color>
     <color name="tideLightUnread">#182D40</color>
     <color name="tideLightRead">#34495B</color>
-    <color name="tideCanvas">#0C1118</color>
-    <color name="tideDarkPrimary">#111923</color>
-    <color name="tideDarkPrimaryDark">#0C1118</color>
-    <color name="tideDarkAccent">#6DE1CA</color>
-    <color name="tideDarkUnreadHighlight">#78E0D1</color>
-    <color name="tideDarkCardBackground">#18222E</color>
-    <color name="tideDarkDrawerBackground">#111D29</color>
-    <color name="tideDarkUnread">#F2F7FC</color>
-    <color name="tideDarkRead">#DEE6F0</color>
+    <color name="tideCanvas">#101114</color>
+    <color name="tideDarkPrimary">#101114</color>
+    <color name="tideDarkPrimaryDark">#101114</color>
+    <color name="tideDarkAccent">#929BFF</color>
+    <color name="tideDarkUnreadHighlight">#F4F4F7</color>
+    <color name="tideDarkCardBackground">#191A1E</color>
+    <color name="tideDarkDrawerBackground">#151619</color>
+    <color name="tideDarkUnread">#F4F4F7</color>
+    <color name="tideDarkRead">#D7D8DF</color>
+    <color name="tideDivider">#27282F</color>
+    <color name="tideMuted">#999BA8</color>
+    <color name="tideCompose">#6069D9</color>
 </resources>

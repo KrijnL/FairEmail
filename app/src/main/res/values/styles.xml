@@ -300,8 +300,10 @@
 
         <item name="colorUnreadHighlight">@color/tideDarkUnreadHighlight</item>
 
-        <item name="colorFabBackground">@color/tideDarkAccent</item>
-        <item name="colorFabForeground">@color/tideCanvas</item>
+        <item name="colorSeparator">@color/tideDivider</item>
+        <item name="android:textColorSecondary">@color/tideMuted</item>
+        <item name="colorFabBackground">@color/tideCompose</item>
+        <item name="colorFabForeground">@color/white</item>
 
         <item name="colorInfoForeground">@color/white</item>
         <item name="colorInfoBackground">@color/tideDarkPrimary</item>
@@ -697,4 +699,8 @@
     <style name="actionBarStyleLight" parent="ThemeOverlay.AppCompat.ActionBar" />
 
     <style name="actionBarStyleDark" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+    <style name="TideActionShape">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">14dp</item>
+    </style>
 </resources>

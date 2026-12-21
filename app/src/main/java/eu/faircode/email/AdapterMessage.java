@@ -249,6 +249,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
     private int colorUnreadHighlight;
     private int colorUnread;
     private int colorRead;
+    private final Typeface senderMedium = Typeface.create("sans-serif-medium", Typeface.NORMAL);
     private int colorSubject;
     private int colorVerified;
     private int colorEncrypt;
@@ -382,6 +383,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         private ImageView ivImportance;
         private ImageButton ibSigned;
         private ImageButton ibEncrypted;
+        private View tideUnread;
         private TextView tvFrom;
         private TextView tvSize;
         private TextView tvTime;
@@ -764,6 +766,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             vwColor = itemView.findViewById(R.id.vwColor);
             ibExpander = itemView.findViewById(R.id.ibExpander);
             ibFlagged = itemView.findViewById(R.id.ibFlagged);
+            tideUnread = itemView.findViewById(R.id.tideUnread);
             ibAvatar = itemView.findViewById(R.id.ibAvatar);
             ibVerified = itemView.findViewById(R.id.ibVerified);
             ibAuth = itemView.findViewById(R.id.ibAuth);
@@ -1356,7 +1359,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 //tvKeywords.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize * 0.9f);
                 //tvFolder.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize * 0.9f);
                 //tvLabels.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize * 0.9f);
-                tvPreview.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize * 0.9f);
+                tvPreview.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize * 0.8f);
                 tvNotes.setTextSize(TypedValue.COMPLEX_UNIT_PX, textSize * 0.9f);
             }
 
@@ -1675,7 +1678,19 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             tvPreview.setTypeface(
                     StyleHelper.getTypeface(display_font, context),
                     preview_italic ? Typeface.ITALIC : Typeface.NORMAL);
-            tvPreview.setText(message.preview);
+            // Keep the metadata row when any of its status icons need space.
+            boolean inlineAccount = !compact && inbox && viewType == ViewType.UNIFIED &&
+                    preview && !TextUtils.isEmpty(message.preview) &&
+                    !TextUtils.isEmpty(message.accountName) &&
+                    ivType.getVisibility() == View.GONE && ivFound.getVisibility() == View.GONE &&
+                    ivClassified.getVisibility() == View.GONE && ibSnoozed.getVisibility() == View.GONE &&
+                    ivAnswered.getVisibility() == View.GONE && ivForwarded.getVisibility() == View.GONE &&
+                    ivAttachments.getVisibility() == View.GONE && ivThread.getVisibility() == View.GONE;
+            if (inlineAccount)
+                tvFolder.setVisibility(View.GONE);
+            tvPreview.setText(inlineAccount
+                    ? TextUtils.concat(message.accountName, "  ·  ", message.preview)
+                    : message.preview);
             tvPreview.setVisibility(preview && !TextUtils.isEmpty(message.preview) ? View.VISIBLE : View.GONE);
 
             tvNotes.setText(message.notes);
@@ -1998,6 +2013,9 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         }
 
         void bindSeen(TupleMessageEx message) {
+            if (tideUnread != null)
+                tideUnread.setVisibility(message.unseen > 0 && viewType != ViewType.THREAD
+                        ? View.VISIBLE : View.GONE);
             if (cards && shadow_unread && shadow_border) {
                 boolean shadow = (message.unseen > 0);
                 int color = (shadow
@@ -2016,7 +2034,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             }
 
             if (textSize != 0) {
-                float fz_sender = (font_size_sender == null ? textSize : font_size_sender) * (message.unseen > 0 ? 1.1f : 1f);
+                float fz_sender = (font_size_sender == null ? textSize * 0.9f : font_size_sender);
                 float fz_subject = (font_size_subject == null ? textSize : font_size_subject) * 0.9f;
                 tvFrom.setTextSize(TypedValue.COMPLEX_UNIT_PX, fz_sender);
                 tvSubject.setTextSize(TypedValue.COMPLEX_UNIT_PX, fz_subject);
@@ -2033,7 +2051,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
             }
 
             Typeface typeface = (message.unseen > 0 ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
-            tvFrom.setTypeface(typeface);
+            tvFrom.setTypeface(message.unseen > 0 ? typeface : senderMedium);
             tvSize.setTypeface(typeface);
             tvTime.setTypeface(Typeface.DEFAULT);
             if (subject_italic)
@@ -2050,7 +2068,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 tvFrom.setTag(colorUnseen);
                 tvFrom.setTextColor(colorUnseen);
                 tvSize.setTextColor(colorUnseen);
-                tvTime.setTextColor(message.unseen > 0 ? colorUnseen : textColorSecondary);
+                tvTime.setTextColor(textColorSecondary);
             }
         }
 

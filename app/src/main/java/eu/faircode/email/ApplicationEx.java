@@ -537,6 +537,14 @@ public class ApplicationEx extends Application
                     .putString("sender_ellipsize", "end")
                     .putInt("line_spacing", 120);
 
+        // Apply the flat inbox defaults once, preserving explicit display choices.
+        if (!prefs.contains("tide_flat_inbox")) {
+            for (String key : new String[]{"cards", "generated_icons", "flags"})
+                if (!prefs.contains(key))
+                    editor.putBoolean(key, false);
+            editor.putBoolean("tide_flat_inbox", true);
+        }
+
         if (version < BuildConfig.VERSION_CODE)
             editor.remove("crash_report_count");
 

@@ -27,6 +27,7 @@
 
                 <TextView
                     android:id="@+id/title"
+                    android:textSize="17sp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
@@ -53,6 +54,7 @@
 
                 <TextView
                     android:id="@+id/subtitle"
+                    android:textSize="12sp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:ellipsize="start"

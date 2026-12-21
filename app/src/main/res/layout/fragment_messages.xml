@@ -435,6 +435,9 @@
 
             <com.google.android.material.floatingactionbutton.FloatingActionButton
                 android:id="@+id/fabReply"
+                app:shapeAppearanceOverlay="@style/TideActionShape"
+                app:fabCustomSize="48dp"
+                app:elevation="2dp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="end|bottom"
@@ -1016,13 +1019,16 @@
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabCompose"
+        app:shapeAppearanceOverlay="@style/TideActionShape"
+        app:fabCustomSize="48dp"
+        app:elevation="2dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="end|bottom"
         android:layout_margin="@dimen/fab_padding"
         android:contentDescription="@string/title_compose"
         app:backgroundTint="?attr/colorFabBackground"
-        app:srcCompat="@drawable/twotone_edit_24"
+        app:srcCompat="@drawable/tide_compose"
         app:tint="?attr/colorFabForeground"
         app:tooltipText="@string/title_compose" />
 
