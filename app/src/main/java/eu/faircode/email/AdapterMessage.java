@@ -2145,7 +2145,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
 
             card.setCardBackgroundColor(color);
 
-            ibFlagged.setVisibility(flags || message.ui_flagged ? View.VISIBLE : View.GONE);
+            // The reader always offers the star; lists only show it when set
+            ibFlagged.setVisibility(flags || message.ui_flagged || viewType == ViewType.THREAD ? View.VISIBLE : View.GONE);
         }
 
         private void showSenderTile(boolean show) {

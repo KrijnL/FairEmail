@@ -3081,6 +3081,9 @@
     <string name="tide_all">All</string>
     <string name="tide_alias">Alias</string>
     <string name="tide_accounts">Accounts</string>
+    <string name="tide_manual">Manual setup</string>
+    <string name="tide_manual_accounts">Incoming mail, folders, sync</string>
+    <string name="tide_manual_identities">Outgoing mail, aliases, signatures</string>
     <string name="tide_add_account">Add account</string>
     <string name="tide_settings_setup">Accounts and setup</string>
     <string name="tide_settings_general">General</string>
