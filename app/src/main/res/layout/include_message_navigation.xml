@@ -43,7 +43,7 @@
             android:tooltipText="@string/title_legend_expander"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/vSeparator"
-            app:srcCompat="@drawable/expander_hor" />
+            app:srcCompat="@drawable/tide_rail" />
 
         <androidx.constraintlayout.helper.widget.Flow
             android:id="@+id/ibFlow"

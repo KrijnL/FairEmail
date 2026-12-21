@@ -1688,9 +1688,14 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     ivAttachments.getVisibility() == View.GONE && ivThread.getVisibility() == View.GONE;
             if (inlineAccount)
                 tvFolder.setVisibility(View.GONE);
-            tvPreview.setText(inlineAccount
-                    ? TextUtils.concat(message.accountName, "  ·  ", message.preview)
-                    : message.preview);
+            if (inlineAccount) {
+                SpannableStringBuilder snippet = new SpannableStringBuilder(message.accountName);
+                snippet.setSpan(new ForegroundColorSpan(message.accountColor == null
+                        ? ColorUtils.blendARGB(textColor, colorAccent, 0.4f) : message.accountColor),
+                        0, snippet.length(), 0);
+                tvPreview.setText(snippet.append("  ·  ").append(message.preview));
+            } else
+                tvPreview.setText(message.preview);
             tvPreview.setVisibility(preview && !TextUtils.isEmpty(message.preview) ? View.VISIBLE : View.GONE);
 
             tvNotes.setText(message.notes);
@@ -2035,7 +2040,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
 
             if (textSize != 0) {
                 float fz_sender = (font_size_sender == null ? textSize * 0.9f : font_size_sender);
-                float fz_subject = (font_size_subject == null ? textSize : font_size_subject) * 0.9f;
+                float fz_subject = (font_size_subject == null ? textSize : font_size_subject) *
+                        (viewType == ViewType.THREAD ? 1.03f : 0.88f);
                 tvFrom.setTextSize(TypedValue.COMPLEX_UNIT_PX, fz_sender);
                 tvSubject.setTextSize(TypedValue.COMPLEX_UNIT_PX, fz_subject);
 
@@ -2060,7 +2066,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 else
                     tvSubject.setTypeface(null, Typeface.ITALIC);
             else
-                tvSubject.setTypeface(typeface);
+                tvSubject.setTypeface(viewType == ViewType.THREAD ? senderMedium : Typeface.DEFAULT);
             tvCount.setTypeface(typeface);
 
             int colorUnseen = (message.unseen > 0 ? colorUnread : colorRead);
@@ -2068,7 +2074,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 tvFrom.setTag(colorUnseen);
                 tvFrom.setTextColor(colorUnseen);
                 tvSize.setTextColor(colorUnseen);
-                tvTime.setTextColor(textColorSecondary);
+                tvTime.setTextColor(message.unseen > 0 && viewType != ViewType.THREAD ? colorAccent : textColorSecondary);
             }
         }
 
@@ -2080,7 +2086,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
 
             if (!Objects.equals(ibFlagged.getTag(), flagged)) {
                 ibFlagged.setTag(flagged);
-                ibFlagged.setImageResource(flagged ? R.drawable.baseline_star_24 : R.drawable.twotone_star_border_24);
+                ibFlagged.setImageResource(flagged ? R.drawable.baseline_star_24 : R.drawable.tide_star);
             }
 
             ColorStateList csl = ibFlagged.getImageTintList();
@@ -2100,7 +2106,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     color = ColorUtils.blendARGB(colorCardBackground, fg, 0.125f);
                 }
             } else if (!cards && viewType != ViewType.THREAD && tabular_unread_bg && message.unseen > 0)
-                color = ColorUtils.setAlphaComponent(colorSeparator, 127);
+                color = ColorUtils.setAlphaComponent(colorAccent, 16);
             else if (split)
                 color = ColorUtils.setAlphaComponent(textColorHighlightInverse, 127);
             else if (flags_background && flagged && !expanded)
@@ -2436,7 +2442,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     boolean expand_one = prefs.getBoolean("expand_one", true);
                     boolean swipe_reply = prefs.getBoolean("swipe_reply", false);
                     boolean tools = prefs.getBoolean("message_tools", true);
-                    boolean button_junk = prefs.getBoolean("button_junk", true);
+                    boolean button_junk = prefs.getBoolean("button_junk", false);
                     boolean button_trash = prefs.getBoolean("button_trash", true);
                     boolean button_archive = prefs.getBoolean("button_archive", true);
                     boolean button_move = prefs.getBoolean("button_move", true);
@@ -2444,7 +2450,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     boolean button_keywords = prefs.getBoolean("button_keywords", false);
                     boolean button_labels = prefs.getBoolean("button_labels", true);
                     boolean button_notes = prefs.getBoolean("button_notes", false);
-                    boolean button_seen = prefs.getBoolean("button_seen", false);
+                    boolean button_seen = prefs.getBoolean("button_seen", true);
                     boolean button_hide = prefs.getBoolean("button_hide", false);
                     boolean button_importance = prefs.getBoolean("button_importance", false);
                     boolean button_translate = prefs.getBoolean("button_translate", true);
@@ -3540,7 +3546,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                     boolean always_images = prefs.getBoolean("html_always_images", false);
 
                     // Show images
-                    ibImages.setVisibility(has_images && !(show_full && always_images) ? View.VISIBLE : View.INVISIBLE);
+                    ibImages.setVisibility(has_images && !(show_full && always_images) ? View.VISIBLE : View.GONE);
 
                     boolean inline = args.getBoolean("inline_encrypted");
                     boolean verifiable = message.isVerifiable() && !inline;

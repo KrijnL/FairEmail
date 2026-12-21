@@ -78,6 +78,7 @@ public class AdapterNavUnified extends RecyclerView.Adapter<AdapterNavUnified.Vi
         private ImageView ivBadge;
         private TextView tvCount;
         private TextView tvItem;
+        private TextView tideNavCount;
         private TextView tvItemExtra;
         private ImageView ivExtra;
         private ImageView ivWarning;
@@ -90,6 +91,7 @@ public class AdapterNavUnified extends RecyclerView.Adapter<AdapterNavUnified.Vi
             ivBadge = itemView.findViewById(R.id.ivBadge);
             tvCount = itemView.findViewById(R.id.tvCount);
             tvItem = itemView.findViewById(R.id.tvItem);
+            tideNavCount = itemView.findViewById(R.id.tideNavCount);
             tvItemExtra = itemView.findViewById(R.id.tvItemExtra);
             ivExtra = itemView.findViewById(R.id.ivExtra);
             ivWarning = itemView.findViewById(R.id.ivWarning);
@@ -110,16 +112,16 @@ public class AdapterNavUnified extends RecyclerView.Adapter<AdapterNavUnified.Vi
             if (folder.type == null)
                 ivItem.setImageResource(R.drawable.tide_all_inbox);
             else if (EntityFolder.INBOX.equals(folder.type))
-                ivItem.setImageResource(folder.folders > 1 && !folder.unified
+                ivItem.setImageResource(folder.folders > 1
                         ? R.drawable.tide_all_inbox
                         : R.drawable.tide_move_to_inbox);
             else if (EntityFolder.OUTBOX.equals(folder.type)) {
                 if ("syncing".equals(folder.sync_state))
                     ivItem.setImageResource(R.drawable.twotone_compare_arrows_24);
                 else
-                    ivItem.setImageResource(EntityFolder.getIcon(folder.type));
+                    ivItem.setImageResource(EntityFolder.getNavIcon(folder.type));
             } else
-                ivItem.setImageResource(EntityFolder.getIcon(folder.type));
+                ivItem.setImageResource(EntityFolder.getNavIcon(folder.type));
 
             if (folder.color != null && folder.colorCount == 1)
                 ivItem.setColorFilter(folder.color);
@@ -138,24 +140,24 @@ public class AdapterNavUnified extends RecyclerView.Adapter<AdapterNavUnified.Vi
             tvCount.setText(Helper.formatNumber(count, 99, NF));
             tvCount.setVisibility(count == 0 || expanded || !nav_count_pinned ? View.GONE : View.VISIBLE);
 
-            String name = (folder.category != null ? folder.category :
-                    (folder.type == null
-                     ? context.getString(R.string.title_folder_unified)
-                     : EntityFolder.localizeType(context, folder.type)));
+            String name;
+            if (folder.category != null)
+                name = folder.category;
+            else if (folder.type == null)
+                name = context.getString(R.string.title_folder_unified);
+            else if (EntityFolder.INBOX.equals(folder.type) && folder.folders > 1)
+                name = context.getString(R.string.tide_all_inboxes);
+            else
+                name = EntityFolder.localizeType(context, folder.type);
 
             int unexposed = (show_unexposed ? folder.unexposed : 0);
-            if (count > 0 || unexposed > 0) {
-                StringBuilder sb = new StringBuilder();
-                if (count > 0)
-                    sb.append(NF.format(count));
-                if (unexposed > 0)
-                    sb.append('\u2B51');
-                tvItem.setText(context.getString(R.string.title_name_count, name, sb));
-            } else
-                tvItem.setText(name);
-
+            String badge = (count > 0 ? NF.format(count) : "") + (unexposed > 0 ? "\u2B51" : "");
+            tideNavCount.setText(badge);
+            tideNavCount.setVisibility(expanded && !badge.isEmpty() ? View.VISIBLE : View.GONE);
+            tvItem.setText(expanded || badge.isEmpty() ? name :
+                    context.getString(R.string.title_name_count, name, badge));
             tvItem.setTextColor(count == 0 ? textColorSecondary : colorUnread);
-            tvItem.setTypeface(count == 0 ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+            tvItem.setTypeface(count == 0 ? Typeface.DEFAULT : Typeface.create("sans-serif-medium", Typeface.NORMAL));
             tvItem.setVisibility(expanded ? View.VISIBLE : View.GONE);
 
             ivItem.setContentDescription(tvItem.getText());

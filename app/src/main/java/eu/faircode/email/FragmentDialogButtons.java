@@ -75,10 +75,10 @@ public class FragmentDialogButtons extends FragmentDialogBase {
         cbSummarize.setVisibility(AI.isAvailable(context) ? View.VISIBLE : View.GONE);
         cbPin.setVisibility(Shortcuts.can(context) ? View.VISIBLE : View.GONE);
 
-        cbSeen.setChecked(prefs.getBoolean("button_seen", false));
+        cbSeen.setChecked(prefs.getBoolean("button_seen", true));
         cbHide.setChecked(prefs.getBoolean("button_hide", false));
         cbImportance.setChecked(prefs.getBoolean("button_importance", false));
-        cbJunk.setChecked(prefs.getBoolean("button_junk", true));
+        cbJunk.setChecked(prefs.getBoolean("button_junk", false));
         cbTrash.setChecked(prefs.getBoolean("button_trash", true));
         cbArchive.setChecked(prefs.getBoolean("button_archive", true));
         cbMove.setChecked(prefs.getBoolean("button_move", true));

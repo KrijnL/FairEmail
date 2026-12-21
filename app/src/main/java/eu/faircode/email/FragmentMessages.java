@@ -122,6 +122,7 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.PopupMenu;
 import androidx.cardview.widget.CardView;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.constraintlayout.widget.Group;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
@@ -586,8 +587,11 @@ public class FragmentMessages extends FragmentBase
                     viewType = AdapterMessage.ViewType.UNIFIED;
                 else
                     viewType = AdapterMessage.ViewType.FOLDER;
-                setTitle(getResources().getQuantityString(
-                        threading ? R.plurals.page_conversation : R.plurals.page_message, 10));
+                if (viewType == AdapterMessage.ViewType.UNIFIED && type == null)
+                    setTitle(R.string.title_folder_inbox);
+                else
+                    setTitle(getResources().getQuantityString(
+                            threading ? R.plurals.page_conversation : R.plurals.page_message, 10));
             } else {
                 viewType = AdapterMessage.ViewType.THREAD;
                 setTitle(getResources().getQuantityString(
@@ -708,6 +712,29 @@ public class FragmentMessages extends FragmentBase
         grpOutbox = view.findViewById(R.id.grpOutbox);
 
         fabReply = view.findViewById(R.id.fabReply);
+        if (actionbar && viewType == AdapterMessage.ViewType.THREAD) {
+            // Reserve five 48dp touch targets before docking reply beside the actions.
+            bottom_navigation.addOnLayoutChangeListener((bar, left, top, right, bottom, ol, ot, or, ob) -> {
+                View parent = (View) bar.getParent();
+                boolean dock = parent.getWidth() >= Helper.dp2pixels(parent.getContext(), 320);
+                ConstraintLayout.LayoutParams actions = (ConstraintLayout.LayoutParams) bar.getLayoutParams();
+                if (dock == (actions.endToStart == R.id.fabReply))
+                    return;
+                actions.endToStart = dock ? R.id.fabReply : ConstraintLayout.LayoutParams.UNSET;
+                actions.endToEnd = dock ? ConstraintLayout.LayoutParams.UNSET : ConstraintLayout.LayoutParams.PARENT_ID;
+                bar.setLayoutParams(actions);
+
+                ConstraintLayout.LayoutParams reply = (ConstraintLayout.LayoutParams) fabReply.getLayoutParams();
+                reply.bottomToTop = dock ? ConstraintLayout.LayoutParams.UNSET : R.id.sbThread;
+                reply.bottomToBottom = dock ? ConstraintLayout.LayoutParams.PARENT_ID : ConstraintLayout.LayoutParams.UNSET;
+                reply.bottomMargin = dock ? Helper.dp2pixels(parent.getContext(), 14) :
+                        getResources().getDimensionPixelSize(R.dimen.fab_padding);
+                reply.setMarginStart(0);
+                reply.setMarginEnd(dock ? Helper.dp2pixels(parent.getContext(), 8) :
+                        getResources().getDimensionPixelSize(R.dimen.fab_padding));
+                fabReply.setLayoutParams(reply);
+            });
+        }
         fabCompose = view.findViewById(R.id.fabCompose);
         fabMore = view.findViewById(R.id.fabMore);
         tvSelectedCount = view.findViewById(R.id.tvSelectedCount);
@@ -3563,7 +3590,7 @@ public class FragmentMessages extends FragmentBase
 
         private void swipeFeedback() {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
-            boolean haptic_feedback_swipe = prefs.getBoolean("haptic_feedback_swipe", false);
+            boolean haptic_feedback_swipe = prefs.getBoolean("haptic_feedback_swipe", true);
             if (haptic_feedback_swipe)
                 Helper.performHapticFeedback(view, HapticFeedbackConstants.GESTURE_END);
         }
@@ -7728,8 +7755,15 @@ public class FragmentMessages extends FragmentBase
         }
 
         // Show name/unread
-        if (unseen > 0)
-            name = getString(R.string.title_name_count, name, NF.format(unseen));
+        if (viewType == AdapterMessage.ViewType.UNIFIED && type == null && folders.size() > 1) {
+            setTitle(R.string.title_folder_unified);
+            name = getString(R.string.tide_unread_count, NF.format(unseen));
+        } else {
+            if (viewType == AdapterMessage.ViewType.UNIFIED && type == null)
+                setTitle(R.string.title_folder_inbox);
+            if (unseen > 0)
+                name = getString(R.string.title_name_count, name, NF.format(unseen));
+        }
         setSubtitle(name);
 
         fabError.setTag(accountErrors);

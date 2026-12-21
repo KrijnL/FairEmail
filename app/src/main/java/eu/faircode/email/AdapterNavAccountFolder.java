@@ -86,6 +86,7 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
         private ImageView ivBadge;
         private TextView tvCount;
         private TextView tvItem;
+        private TextView tideNavCount;
         private TextView tvItemExtra;
         private ImageView ivExtra;
         private ImageView ivWarning;
@@ -98,6 +99,7 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
             ivBadge = itemView.findViewById(R.id.ivBadge);
             tvCount = itemView.findViewById(R.id.tvCount);
             tvItem = itemView.findViewById(R.id.tvItem);
+            tideNavCount = itemView.findViewById(R.id.tideNavCount);
             tvItemExtra = itemView.findViewById(R.id.tvItemExtra);
             ivExtra = itemView.findViewById(R.id.ivExtra);
             ivWarning = itemView.findViewById(R.id.ivWarning);
@@ -122,11 +124,11 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
             if (account.folderName == null) {
                 if ("connected".equals(account.state))
                     ivItem.setImageResource(account.primary
-                            ? R.drawable.tide_folder_special
-                            : R.drawable.tide_folder_done);
+                            ? R.drawable.tide_account_primary
+                            : R.drawable.tide_account_connected);
                 else
                     ivItem.setImageResource(account.backoff_until == null
-                            ? R.drawable.tide_folder
+                            ? R.drawable.tide_account
                             : R.drawable.twotone_update_24);
             } else {
                 if ("syncing".equals(account.folderSyncState))
@@ -136,9 +138,7 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
                 else if (account.executing > 0)
                     ivItem.setImageResource(R.drawable.tide_dns);
                 else
-                    ivItem.setImageResource("connected".equals(account.folderState)
-                            ? R.drawable.tide_folder_done
-                            : R.drawable.tide_folder);
+                    ivItem.setImageResource(EntityFolder.getNavIcon(account.folderType));
             }
 
             int count;
@@ -160,19 +160,13 @@ public class AdapterNavAccountFolder extends RecyclerView.Adapter<AdapterNavAcco
 
             String name = account.getName(context);
             int unexposed = (show_unexposed ? account.unexposed : 0);
-            if (count == 0 && unexposed == 0)
-                tvItem.setText(name);
-            else {
-                StringBuilder sb = new StringBuilder();
-                if (count > 0)
-                    sb.append(NF.format(count));
-                if (unexposed > 0)
-                    sb.append('\u2B51');
-                tvItem.setText(context.getString(R.string.title_name_count, name, sb));
-            }
-
+            String badge = (count > 0 ? NF.format(count) : "") + (unexposed > 0 ? "\u2B51" : "");
+            tideNavCount.setText(badge);
+            tideNavCount.setVisibility(expanded && !badge.isEmpty() ? View.VISIBLE : View.GONE);
+            tvItem.setText(expanded || badge.isEmpty() ? name :
+                    context.getString(R.string.title_name_count, name, badge));
             tvItem.setTextColor(count == 0 ? textColorSecondary : colorUnread);
-            tvItem.setTypeface(count == 0 ? Typeface.DEFAULT : Typeface.DEFAULT_BOLD);
+            tvItem.setTypeface(count == 0 ? Typeface.DEFAULT : Typeface.create("sans-serif-medium", Typeface.NORMAL));
             tvItem.setVisibility(expanded ? View.VISIBLE : View.GONE);
 
             ivItem.setContentDescription(tvItem.getText());

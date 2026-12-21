@@ -589,10 +589,13 @@
 
             <com.google.android.material.bottomnavigation.BottomNavigationView
                 android:id="@+id/bottom_navigation"
-                android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:background="?attr/colorCardBackground"
-                app:elevation="0dp"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/tide_dock"
+                app:elevation="3dp"
                 app:itemIconSize="22dp"
                 app:itemIconTint="@color/action_foreground"
                 app:itemTextColor="@color/action_foreground"
@@ -1022,7 +1025,7 @@
     <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/fabCompose"
         app:shapeAppearanceOverlay="@style/TideActionShape"
-        app:fabCustomSize="48dp"
+        app:fabCustomSize="54dp"
         app:elevation="2dp"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

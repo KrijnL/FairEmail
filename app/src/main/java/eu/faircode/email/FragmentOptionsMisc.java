@@ -2571,7 +2571,7 @@ public class FragmentOptionsMisc extends FragmentBase implements SharedPreferenc
 
             swShowFiltered.setChecked(prefs.getBoolean("show_filtered", false));
             swHapticFeedback.setChecked(prefs.getBoolean("haptic_feedback", true));
-            swHapticFeedbackSwipe.setChecked(prefs.getBoolean("haptic_feedback_swipe", false));
+            swHapticFeedbackSwipe.setChecked(prefs.getBoolean("haptic_feedback_swipe", true));
 
             int selected = -1;
             String language = prefs.getString("language", null);

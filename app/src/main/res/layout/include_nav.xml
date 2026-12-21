@@ -19,7 +19,7 @@
         android:tooltipText="@string/title_legend_expander"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/expander_hor" />
+        app:srcCompat="@drawable/tide_rail" />
 
     <ImageButton
         android:id="@+id/ibPin"
@@ -32,7 +32,7 @@
         app:layout_constraintEnd_toStartOf="@+id/ibHide"
         app:layout_constraintStart_toEndOf="@id/ibExpanderNav"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/pin" />
+        app:srcCompat="@drawable/tide_pin" />
 
     <ImageButton
         android:id="@+id/ibHide"
@@ -45,7 +45,7 @@
         app:layout_constraintEnd_toStartOf="@+id/ibSettings"
         app:layout_constraintStart_toEndOf="@id/ibPin"
         app:layout_constraintTop_toTopOf="parent"
-        app:srcCompat="@drawable/twotone_visibility_off_24" />
+        app:srcCompat="@drawable/tide_hide" />
 
     <ImageButton
         android:id="@+id/ibSettings"
@@ -113,7 +113,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/vSeparatorOptions"
-        app:srcCompat="@drawable/expander3" />
+        app:srcCompat="@drawable/tide_expand" />
 
     <TextView
         android:layout_width="0dp"
@@ -124,12 +124,12 @@
         android:fontFamily="sans-serif-medium"
         android:gravity="center_vertical"
         android:importantForAccessibility="no"
-        android:letterSpacing="0.05"
+        android:letterSpacing="0.01"
         android:maxLines="1"
         android:text="@string/title_accessibility_accounts"
-        android:textAllCaps="true"
+        android:textAllCaps="false"
         android:textColor="?android:attr/textColorSecondary"
-        android:textSize="11sp"
+        android:textSize="13sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/ibExpanderAccount"
@@ -167,7 +167,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/vSeparatorAccount"
-        app:srcCompat="@drawable/expander" />
+        app:srcCompat="@drawable/tide_expand" />
 
     <TextView
         android:layout_width="0dp"
@@ -178,12 +178,12 @@
         android:fontFamily="sans-serif-medium"
         android:gravity="center_vertical"
         android:importantForAccessibility="no"
-        android:letterSpacing="0.05"
+        android:letterSpacing="0.01"
         android:maxLines="1"
         android:text="@string/title_accessibility_folders"
-        android:textAllCaps="true"
+        android:textAllCaps="false"
         android:textColor="?android:attr/textColorSecondary"
-        android:textSize="11sp"
+        android:textSize="13sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/ibExpanderUnified"
@@ -221,7 +221,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/vSeparatorUnified"
-        app:srcCompat="@drawable/expander" />
+        app:srcCompat="@drawable/tide_expand" />
 
     <TextView
         android:layout_width="0dp"
@@ -232,12 +232,12 @@
         android:fontFamily="sans-serif-medium"
         android:gravity="center_vertical"
         android:importantForAccessibility="no"
-        android:letterSpacing="0.05"
+        android:letterSpacing="0.01"
         android:maxLines="1"
         android:text="@string/title_accessibility_searches"
-        android:textAllCaps="true"
+        android:textAllCaps="false"
         android:textColor="?android:attr/textColorSecondary"
-        android:textSize="11sp"
+        android:textSize="13sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/ibExpanderSearch"
@@ -275,7 +275,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/vSeparatorSearch"
-        app:srcCompat="@drawable/expander" />
+        app:srcCompat="@drawable/tide_expand" />
 
     <TextView
         android:layout_width="0dp"
@@ -286,12 +286,12 @@
         android:fontFamily="sans-serif-medium"
         android:gravity="center_vertical"
         android:importantForAccessibility="no"
-        android:letterSpacing="0.05"
+        android:letterSpacing="0.01"
         android:maxLines="1"
         android:text="@string/title_setup_manage"
-        android:textAllCaps="true"
+        android:textAllCaps="false"
         android:textColor="?android:attr/textColorSecondary"
-        android:textSize="11sp"
+        android:textSize="13sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/ibExpanderMenu"
@@ -329,7 +329,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/vSeparatorMenu"
-        app:srcCompat="@drawable/expander" />
+        app:srcCompat="@drawable/tide_expand" />
 
     <TextView
         android:layout_width="0dp"
@@ -340,12 +340,12 @@
         android:fontFamily="sans-serif-medium"
         android:gravity="center_vertical"
         android:importantForAccessibility="no"
-        android:letterSpacing="0.05"
+        android:letterSpacing="0.01"
         android:maxLines="1"
         android:text="@string/title_more"
-        android:textAllCaps="true"
+        android:textAllCaps="false"
         android:textColor="?android:attr/textColorSecondary"
-        android:textSize="11sp"
+        android:textSize="13sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="@id/ibExpanderExtra"

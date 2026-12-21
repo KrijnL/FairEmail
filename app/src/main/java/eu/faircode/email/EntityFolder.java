@@ -466,6 +466,26 @@ public class EntityFolder extends EntityOrder implements Serializable {
         return jargs.optBoolean(5, false);
     }
 
+    static int getNavIcon(String type) {
+        if (EntityFolder.INBOX.equals(type))
+            return R.drawable.tide_move_to_inbox;
+        if (EntityFolder.OUTBOX.equals(type))
+            return R.drawable.tide_outbox;
+        if (EntityFolder.DRAFTS.equals(type))
+            return R.drawable.tide_drafts;
+        if (EntityFolder.SENT.equals(type))
+            return R.drawable.tide_send;
+        if (EntityFolder.ARCHIVE.equals(type))
+            return R.drawable.tide_archive;
+        if (EntityFolder.TRASH.equals(type))
+            return R.drawable.tide_delete;
+        if (EntityFolder.JUNK.equals(type))
+            return R.drawable.tide_report;
+        if (EntityFolder.SYSTEM.equals(type))
+            return R.drawable.tide_folder_special;
+        return R.drawable.tide_folder;
+    }
+
     static int getIcon(String type) {
         if (EntityFolder.INBOX.equals(type))
             return R.drawable.twotone_inbox_24;

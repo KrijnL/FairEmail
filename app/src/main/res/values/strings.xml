@@ -3075,4 +3075,6 @@
     <string name="tide_update_manual">This mailbox has custom server settings. Update it in Settings → Accounts or turn off updating existing accounts.</string>
     <string name="tide_google_hint">Choose a Google account on this device. Android handles sign-in and asks for Gmail access. You need Google Play services and an account permitted to use Tide.</string>
     <string name="tide_google_unavailable">Google sign-in requires the Google account service. Add your Google account in Android Settings on a device with Google Play services.</string>
+    <string name="tide_unread_count">%1$s unread</string>
+    <string name="tide_all_inboxes">All inboxes</string>
 </resources>
