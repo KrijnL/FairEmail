@@ -3079,4 +3079,5 @@
     <string name="tide_all_inboxes">All inboxes</string>
     <string name="tide_restore_folder">Always show folder</string>
     <string name="tide_all">All</string>
+    <string name="tide_alias">Alias</string>
 </resources>

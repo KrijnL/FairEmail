@@ -30,23 +30,74 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
 
+                <View
+                    android:id="@+id/tideSenderPanel"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginHorizontal="10dp"
+                    android:background="@drawable/tide_filter_track"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="@+id/spIdentity"
+                    app:layout_constraintBottom_toBottomOf="@+id/etExtra" />
+
+                <TextView
+                    android:id="@+id/tideFrom"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="18dp"
+                    android:minWidth="42dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:labelFor="@+id/spIdentity"
+                    android:text="@string/title_from"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="14sp"
+                    app:layout_constraintBottom_toBottomOf="@id/spIdentity"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/spIdentity" />
+
+                <TextView
+                    android:id="@+id/tideAlias"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="18dp"
+                    android:minWidth="42dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:labelFor="@+id/etExtra"
+                    android:text="@string/tide_alias"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="14sp"
+                    app:layout_constraintBottom_toBottomOf="@id/etExtra"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="@id/etExtra" />
+
                 <eu.faircode.email.SpinnerEx
                     android:id="@+id/spIdentity"
+                    android:layout_marginEnd="14dp"
+                    android:minHeight="58dp"
+                    app:layout_constraintStart_toEndOf="@id/tideFrom"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
+                    android:layout_marginStart="0dp"
                     android:layout_marginTop="6dp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <eu.faircode.email.EditTextPlain
                     android:id="@+id/etExtra"
-                    android:layout_width="0dp"
+                    android:minHeight="48dp"
+                    android:textColor="?attr/colorAccent"
+                    android:textSize="16sp"
+                    android:singleLine="true"
+                    app:layout_constraintStart_toEndOf="@id/tideAlias"
+                    app:layout_constrainedWidth="true"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintHorizontal_bias="0"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_marginTop="12dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="0dp"
                     android:background="@null"
                     android:hint="user"
                     android:imeOptions="actionNext"
@@ -54,14 +105,20 @@
                     android:inputType="text|textNoSuggestions"
                     android:textAppearance="@style/TextAppearance.AppCompat.Medium"
                     app:layout_constraintEnd_toStartOf="@+id/tvDomain"
-                    app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/spIdentity" />
 
                 <TextView
                     android:id="@+id/tvDomain"
+                    android:minHeight="48dp"
+                    android:gravity="center_vertical"
+                    android:textSize="16sp"
+                    android:maxLines="1"
+                    android:ellipsize="middle"
+                    android:textColor="?attr/colorAccent"
+                    app:layout_constrainedWidth="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="12dp"
+                    android:layout_marginEnd="18dp"
                     android:text="\@example.com"
                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
                     app:layout_constraintBottom_toBottomOf="@+id/etExtra"
@@ -69,30 +126,34 @@
                     app:layout_constraintStart_toEndOf="@id/etExtra"
                     app:layout_constraintTop_toTopOf="@+id/etExtra" />
 
-                <ImageView
+                <TextView
                     android:id="@+id/ivToLegend"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:contentDescription="@string/title_to"
+                    android:layout_marginStart="18dp"
+                    android:minWidth="42dp"
+                    android:fontFamily="sans-serif-medium"
                     android:labelFor="@+id/etTo"
-                    android:tooltipText="@string/title_to"
-                    app:layout_constraintBottom_toBottomOf="@+id/etTo"
+                    android:text="@string/title_to"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="14sp"
+                    app:layout_constraintBottom_toBottomOf="@id/etTo"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/etTo"
-                    app:srcCompat="@drawable/twotone_person_24" />
+                    app:layout_constraintTop_toTopOf="@id/etTo" />
 
                 <eu.faircode.email.EditTextMultiAutoComplete
                     android:id="@+id/etTo"
+                    android:minHeight="48dp"
+                    android:gravity="center_vertical"
+                    android:textSize="16sp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_marginTop="12dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginEnd="0dp"
                     android:background="@null"
                     android:completionThreshold="2"
                     android:dropDownVerticalOffset="0dp"
-                    android:hint="@string/title_to"
                     android:imeOptions="actionNext"
                     android:importantForAutofill="no"
                     android:inputType="textEmailAddress|textNoSuggestions"
@@ -104,9 +165,11 @@
 
                 <ImageButton
                     android:id="@+id/ibCcBcc"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_marginEnd="6dp"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="0dp"
                     android:background="?android:attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/title_show_addresses"
                     android:tooltipText="@string/title_show_addresses"
@@ -114,14 +177,16 @@
                     app:layout_constraintEnd_toStartOf="@+id/ibToAdd"
                     app:layout_constraintStart_toEndOf="@id/etTo"
                     app:layout_constraintTop_toTopOf="@+id/etTo"
-                    app:srcCompat="@drawable/group"
+                    app:srcCompat="@drawable/tide_expand"
                     app:tint="?attr/colorAccent" />
 
                 <ImageButton
                     android:id="@+id/ibToAdd"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_marginEnd="6dp"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
                     android:background="?android:attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/title_legend_pick"
                     android:tooltipText="@string/title_legend_pick"
@@ -129,33 +194,37 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/ibCcBcc"
                     app:layout_constraintTop_toTopOf="@+id/etTo"
-                    app:srcCompat="@drawable/twotone_person_add_24"
+                    app:srcCompat="@drawable/tide_add"
                     app:tint="?attr/colorAccent" />
 
-                <ImageView
+                <TextView
                     android:id="@+id/ivCcLegend"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:contentDescription="@string/title_cc"
+                    android:layout_marginStart="18dp"
+                    android:minWidth="42dp"
+                    android:fontFamily="sans-serif-medium"
                     android:labelFor="@+id/etCc"
-                    android:tooltipText="@string/title_cc"
-                    app:layout_constraintBottom_toBottomOf="@+id/etCc"
+                    android:text="@string/title_cc"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="14sp"
+                    app:layout_constraintBottom_toBottomOf="@id/etCc"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/etCc"
-                    app:srcCompat="@drawable/twotone_people_24" />
+                    app:layout_constraintTop_toTopOf="@id/etCc" />
 
                 <eu.faircode.email.EditTextMultiAutoComplete
                     android:id="@+id/etCc"
+                    android:minHeight="48dp"
+                    android:gravity="center_vertical"
+                    android:textSize="16sp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_marginTop="12dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="0dp"
                     android:background="@null"
                     android:completionThreshold="2"
                     android:dropDownVerticalOffset="0dp"
-                    android:hint="@string/title_cc"
                     android:imeOptions="actionNext"
                     android:importantForAutofill="no"
                     android:inputType="textEmailAddress|textNoSuggestions"
@@ -167,9 +236,11 @@
 
                 <ImageButton
                     android:id="@+id/ibCcAdd"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_marginEnd="6dp"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
                     android:background="?android:attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/title_legend_pick"
                     android:tooltipText="@string/title_legend_pick"
@@ -177,33 +248,37 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/etCc"
                     app:layout_constraintTop_toTopOf="@+id/etCc"
-                    app:srcCompat="@drawable/twotone_person_add_24"
+                    app:srcCompat="@drawable/tide_add"
                     app:tint="?attr/colorAccent" />
 
-                <ImageView
+                <TextView
                     android:id="@+id/ivBccLegend"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:contentDescription="@string/title_bcc"
+                    android:layout_marginStart="18dp"
+                    android:minWidth="42dp"
+                    android:fontFamily="sans-serif-medium"
                     android:labelFor="@+id/etBcc"
-                    android:tooltipText="@string/title_bcc"
+                    android:text="@string/title_bcc"
+                    android:textColor="?android:attr/textColorSecondary"
+                    android:textSize="14sp"
                     app:layout_constraintBottom_toBottomOf="@id/etBcc"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="@+id/etBcc"
-                    app:srcCompat="@drawable/twotone_supervisor_account_24" />
+                    app:layout_constraintTop_toTopOf="@id/etBcc" />
 
                 <eu.faircode.email.EditTextMultiAutoComplete
                     android:id="@+id/etBcc"
+                    android:minHeight="48dp"
+                    android:gravity="center_vertical"
+                    android:textSize="16sp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_marginTop="12dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="0dp"
                     android:background="@null"
                     android:completionThreshold="2"
                     android:dropDownVerticalOffset="0dp"
-                    android:hint="@string/title_bcc"
                     android:imeOptions="actionNext"
                     android:importantForAutofill="no"
                     android:inputType="textEmailAddress|textNoSuggestions"
@@ -215,9 +290,11 @@
 
                 <ImageButton
                     android:id="@+id/ibBccAdd"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_marginEnd="6dp"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
                     android:background="?android:attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/title_legend_pick"
                     android:tooltipText="@string/title_legend_pick"
@@ -225,16 +302,31 @@
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toEndOf="@id/etBcc"
                     app:layout_constraintTop_toTopOf="@+id/etBcc"
-                    app:srcCompat="@drawable/twotone_person_add_24"
+                    app:srcCompat="@drawable/tide_add"
                     app:tint="?attr/colorAccent" />
+
+                <View
+                    android:id="@+id/tideSubjectRule"
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_marginHorizontal="18dp"
+                    android:background="?attr/colorSeparator"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/etBcc" />
 
                 <eu.faircode.email.EditTextPlain
                     android:id="@+id/etSubject"
+                    android:fontFamily="sans-serif-medium"
+                    android:textSize="19sp"
+                    android:minHeight="54dp"
+                    android:letterSpacing="-0.015"
+                    android:gravity="center_vertical"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_marginTop="12dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_marginStart="18dp"
+                    android:layout_marginTop="0dp"
+                    android:layout_marginEnd="18dp"
                     android:background="@null"
                     android:contentDescription="@string/title_subject"
                     android:hint="@string/title_subject"
@@ -243,7 +335,7 @@
                     android:textAppearance="@style/TextAppearance.AppCompat.Medium"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/etBcc" />
+                    app:layout_constraintTop_toBottomOf="@id/tideSubjectRule" />
 
                 <View
                     android:id="@+id/vSeparatorAttachments"
@@ -319,9 +411,10 @@
 
                 <View
                     android:id="@+id/vSeparator"
+                    android:layout_marginHorizontal="18dp"
                     android:layout_width="0dp"
                     android:layout_height="1dp"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginTop="0dp"
                     android:background="?attr/colorSeparator"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -365,11 +458,12 @@
 
                 <eu.faircode.email.EditTextCompose
                     android:id="@+id/etBody"
+                    android:lineSpacingExtra="3dp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:layout_marginTop="6dp"
-                    android:layout_marginEnd="6dp"
+                    android:layout_marginStart="18dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginEnd="18dp"
                     android:background="@null"
                     android:contentDescription="@string/title_body_hint"
                     android:gravity="top"
@@ -569,13 +663,13 @@
                     android:id="@+id/grpHeader"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    app:constraint_referenced_ids="spIdentity,ivToLegend,etTo,ibToAdd,etSubject,vSeparator" />
+                    app:constraint_referenced_ids="tideFrom,tideSenderPanel,tideSubjectRule,spIdentity,ivToLegend,etTo,ibToAdd,etSubject,vSeparator" />
 
                 <androidx.constraintlayout.widget.Group
                     android:id="@+id/grpExtra"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
-                    app:constraint_referenced_ids="etExtra,tvDomain" />
+                    app:constraint_referenced_ids="tideAlias,etExtra,tvDomain" />
 
                 <androidx.constraintlayout.widget.Group
                     android:id="@+id/grpAddresses"
@@ -643,9 +737,12 @@
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/media_bar"
+                    app:elevation="0dp"
+                    app:itemIconSize="22dp"
+                    android:layout_marginHorizontal="10dp"
             android:layout_width="0dp"
-            android:layout_height="36dp"
-            android:background="?attr/colorActionBackground"
+            android:layout_height="48dp"
+            android:background="?android:attr/colorBackground"
             app:itemIconTint="@color/action_foreground"
             app:itemTextColor="@color/action_foreground"
             app:labelVisibilityMode="unlabeled"
@@ -656,9 +753,13 @@
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/bottom_navigation"
+                    app:elevation="0dp"
+                    app:itemIconSize="21dp"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_marginBottom="6dp"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:background="?attr/colorPrimary"
+            android:background="@drawable/tide_dock"
             app:itemIconTint="@color/action_foreground"
             app:itemTextColor="@color/action_foreground"
             app:labelVisibilityMode="labeled"

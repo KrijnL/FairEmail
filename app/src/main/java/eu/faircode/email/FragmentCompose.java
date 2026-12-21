@@ -403,8 +403,13 @@ public class FragmentCompose extends FragmentBase {
         if (compose_color != Color.TRANSPARENT && Helper.isDarkTheme(context))
             compose_color = HtmlHelper.adjustLuminance(compose_color, true, HtmlHelper.MIN_LUMINANCE_COMPOSE);
 
-        setTitle(R.string.page_compose);
-        setSubtitle(getResources().getQuantityString(R.plurals.page_message, 1));
+        String composeAction = getArguments() == null ? null : getArguments().getString("action");
+        if ("reply".equals(composeAction) || "reply_all".equals(composeAction))
+            setTitle(R.string.title_reply);
+        else if ("forward".equals(composeAction))
+            setTitle(R.string.title_forward);
+        else
+            setTitle("new".equals(composeAction) ? R.string.title_new_message : R.string.page_compose);
 
         int max = Helper.hasPhotoPicker() ? MediaStore.getPickImagesMaxLimit() : 20;
         pickImages =
@@ -425,6 +430,14 @@ public class FragmentCompose extends FragmentBase {
         spIdentity = view.findViewById(R.id.spIdentity);
         etExtra = view.findViewById(R.id.etExtra);
         tvDomain = view.findViewById(R.id.tvDomain);
+        View.OnClickListener editAlias = v -> {
+            if (etExtra.isEnabled() && etExtra.requestFocus()) {
+                etExtra.setSelection(etExtra.length());
+                Helper.showKeyboard(etExtra);
+            }
+        };
+        tvDomain.setOnClickListener(editAlias);
+        view.findViewById(R.id.tideAlias).setOnClickListener(editAlias);
         etTo = view.findViewById(R.id.etTo);
         ibToAdd = view.findViewById(R.id.ibToAdd);
         etCc = view.findViewById(R.id.etCc);
@@ -2149,7 +2162,7 @@ public class FragmentCompose extends FragmentBase {
 
         ImageButton ibSend = (ImageButton) infl.inflate(R.layout.action_button, null);
         ibSend.setId(View.generateViewId());
-        ibSend.setImageResource(R.drawable.twotone_send_24);
+        ibSend.setImageResource(R.drawable.tide_send);
         ibSend.setContentDescription(getString(R.string.title_translate));
         ibSend.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -2170,7 +2183,7 @@ public class FragmentCompose extends FragmentBase {
 
         ImageButton ibZoom = (ImageButton) infl.inflate(R.layout.action_button, null);
         ibZoom.setId(View.generateViewId());
-        ibZoom.setImageResource(R.drawable.twotone_format_size_24);
+        ibZoom.setImageResource(R.drawable.tide_format_size);
         ib.setContentDescription(getString(R.string.title_legend_zoom));
         ibZoom.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -2247,12 +2260,12 @@ public class FragmentCompose extends FragmentBase {
                 EntityMessage.PGP_SIGNENCRYPT.equals(encrypt) ||
                 EntityMessage.SMIME_ENCRYPTONLY.equals(encrypt) ||
                 EntityMessage.SMIME_SIGNENCRYPT.equals(encrypt)) {
-            ibEncrypt.setImageResource(R.drawable.twotone_lock_24);
+            ibEncrypt.setImageResource(R.drawable.tide_lock);
             ibEncrypt.setImageTintList(ColorStateList.valueOf(colorEncrypt));
             tv.setText(EntityMessage.SMIME_ENCRYPTONLY.equals(encrypt) ||
                     EntityMessage.SMIME_SIGNENCRYPT.equals(encrypt) ? "S" : "P");
         } else {
-            ibEncrypt.setImageResource(R.drawable.twotone_lock_open_24);
+            ibEncrypt.setImageResource(R.drawable.tide_unlock);
             ibEncrypt.setImageTintList(ColorStateList.valueOf(colorActionForeground));
             tv.setText(null);
         }
@@ -2311,7 +2324,10 @@ public class FragmentCompose extends FragmentBase {
             }
         });
 
-        bottom_navigation.findViewById(R.id.action_send).setVisibility(send_at_top ? View.GONE : View.VISIBLE);
+        View send = bottom_navigation.findViewById(R.id.action_send);
+        send.setVisibility(send_at_top ? View.GONE : View.VISIBLE);
+        if (!nav_color)
+            send.setBackgroundResource(R.drawable.tide_send_button);
 
         bottom_navigation.findViewById(R.id.action_send).setOnLongClickListener(new View.OnLongClickListener() {
             @Override
@@ -2613,7 +2629,7 @@ public class FragmentCompose extends FragmentBase {
                 ? LabelVisibilityMode.LABEL_VISIBILITY_UNLABELED
                 : LabelVisibilityMode.LABEL_VISIBILITY_LABELED);
         ViewGroup.LayoutParams params = bottom_navigation.getLayoutParams();
-        params.height = Helper.dp2pixels(view.getContext(), compact ? 36 : 56);
+        params.height = Helper.dp2pixels(view.getContext(), compact ? 48 : 58);
         bottom_navigation.setLayoutParams(params);
     }
 
@@ -8443,13 +8459,7 @@ public class FragmentCompose extends FragmentBase {
                 etBody.setText(text[0]);
                 etBody.setTag(text[0]);
 
-                SpannableStringBuilder hint = new SpannableStringBuilderEx();
-                hint.append(getString(R.string.title_body_hint));
-                hint.append("\n");
-                int start = hint.length();
-                hint.append(getString(R.string.title_body_hint_style));
-                hint.setSpan(new RelativeSizeSpan(0.7f), start, hint.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                etBody.setHint(hint);
+                etBody.setHint(R.string.title_body_hint);
 
                 grpBody.setVisibility(View.VISIBLE);
                 ibMarkdown.setVisibility(markdown ? View.VISIBLE : View.GONE);

@@ -9,7 +9,7 @@
 
     <item
         android:id="@+id/menu_encrypt"
-        android:icon="@drawable/twotone_lock_24"
+        android:icon="@drawable/tide_lock"
         android:title="@string/title_encrypt"
         app:showAsAction="always" />
 
@@ -21,14 +21,14 @@
 
     <item
         android:id="@+id/menu_send"
-        android:icon="@drawable/twotone_send_24"
+        android:icon="@drawable/tide_send"
         android:title="@string/title_send"
         app:showAsAction="always" />
 
     <group android:id="@+id/group_appearance">
         <item
             android:id="@+id/menu_zoom"
-            android:icon="@drawable/twotone_format_size_24"
+            android:icon="@drawable/tide_format_size"
             android:title="@string/title_zoom"
             app:showAsAction="ifRoom" />
     </group>
@@ -53,7 +53,7 @@
             android:id="@+id/menu_send_dialog"
             android:checkable="true"
             android:checked="true"
-            android:icon="@drawable/twotone_send_24"
+            android:icon="@drawable/tide_send"
             android:title="@string/title_send_dialog"
             app:showAsAction="never" />
 

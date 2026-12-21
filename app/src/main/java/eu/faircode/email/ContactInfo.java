@@ -147,6 +147,11 @@ public class ContactInfo {
         return (bitmap != null);
     }
 
+    // A cached contact can also hold the shared anonymous silhouette.
+    boolean hasSenderImage() {
+        return bitmap != null && (anonymous == null || bitmap != anonymous.bitmap);
+    }
+
     Bitmap getPhotoBitmap() {
         return bitmap;
     }

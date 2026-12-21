@@ -85,7 +85,7 @@ public class AdapterIdentitySelect extends ArrayAdapter<TupleIdentityEx> {
             if (Objects.equals(identity.accountName, identity.email))
                 text2.setText(identity.email);
             else
-                text2.setText(identity.accountName + ":" + identity.email);
+                text2.setText(identity.accountName + "  ·  " + identity.email);
         }
 
         tvExtra1.setText(identity.max_size == null ? null : Helper.humanReadableByteCount(identity.max_size));

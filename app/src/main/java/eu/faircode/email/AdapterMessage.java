@@ -1450,7 +1450,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 ibExpander.setVisibility(View.GONE);
 
             // Photo
-            ibAvatar.setVisibility(avatars ? View.INVISIBLE : View.GONE);
+            ibAvatar.setVisibility(avatars && tideSender == null ? View.INVISIBLE : View.GONE);
 
             // Line 1
             ibVerified.setVisibility(View.GONE);
@@ -1564,7 +1564,7 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
                 ((GradientDrawable) tideSender.getBackground()).setColor(ColorUtils.setAlphaComponent(tint, 36));
                 tideSender.setTextColor(ColorUtils.calculateLuminance(colorCardBackground) < 0.5
                         ? tint : ColorUtils.blendARGB(tint, Color.BLACK, 0.54f));
-                showSenderTile(!avatars);
+                showSenderTile(true);
             }
             tvFrom.setPaintFlags(tvFrom.getPaintFlags() & ~Paint.UNDERLINE_TEXT_FLAG);
             tvSize.setText(message.totalSize == null ? null : Helper.humanReadableByteCount(message.totalSize));
@@ -2164,7 +2164,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
         private void bindContactInfo(TupleMessageEx message, ContactInfo[] info, Address[] addresses) {
             if (avatars) {
                 ContactInfo main = (info.length > 0 ? info[0] : null);
-                if (main == null || !main.hasPhoto()) {
+                boolean showPhoto = main != null && main.hasSenderImage();
+                if (!showPhoto) {
                     ibAvatar.setImageDrawable(null);
                     ibAvatar.setTag(null);
                     ibAvatar.setEnabled(false);
@@ -2179,8 +2180,8 @@ public class AdapterMessage extends RecyclerView.Adapter<AdapterMessage.ViewHold
 
                     ibAvatar.setEnabled(lookupUri != null || BuildConfig.DEBUG);
                 }
-                ibAvatar.setVisibility(main == null || !main.hasPhoto() ? View.GONE : View.VISIBLE);
-                showSenderTile(main == null || !main.hasPhoto());
+                ibAvatar.setVisibility(showPhoto ? View.VISIBLE : View.GONE);
+                showSenderTile(!showPhoto);
 
                 if (main != null && "vmc".equals(main.getType()) &&
                         (Boolean.TRUE.equals(message.auth) ||
